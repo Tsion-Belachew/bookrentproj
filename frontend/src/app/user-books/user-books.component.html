@@ -1,0 +1,41 @@
+<h2>📚 Available Books</h2>
+
+<table class="table table-bordered table-striped">
+
+  <thead class="table-dark">
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Category</th>
+      <th>Year</th>
+      <th>Quantity</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <!-- ✅ BOOK LIST -->
+    <tr *ngFor="let book of books">
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.category }}</td>
+      <td>{{ book.yearPublished }}</td>
+      <td>{{ book.quantity }}</td>
+
+      <td>
+        <button class="btn btn-success btn-sm"
+                [disabled]="book.quantity === 0"
+                (click)="borrowBook(book)">
+          Borrow
+        </button>
+      </td>
+    </tr>
+
+  </tbody>
+
+</table>
+
+<!-- ✅ EMPTY STATE -->
+<!-- <p *ngIf="books && books.length === 0">
+</p> -->

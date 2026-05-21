@@ -1,0 +1,121 @@
+<div class="container-fluid">
+
+  <!-- TITLE -->
+  <!-- <h1 class="mb-4">👨‍💼 Admin </h1> -->
+
+  <!-- ================= USERS ================= -->
+  <div class="stats-section users mb-5">
+
+  <h3 class="stats-title">👤 Users stats</h3>
+
+  <div class="row g-3">
+
+    <!-- <div class="col-md-3"> -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-primary">
+        <div class="card-body text-center">
+          <h6>Total Users</h6>
+          <h3>{{ totalUsers }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3"> -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-success">
+        <div class="card-body text-center">
+          <h6>Approved</h6>
+          <h3>{{ approved }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3"> -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm bg-warning">
+        <div class="card-body text-center">
+          <h6>Pending</h6>
+          <h3>{{ pending }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3"> -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-danger">
+        <div class="card-body text-center">
+          <h6>Blocked</h6>
+          <h3>{{ blocked }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- ================= BORROWS ================= -->
+  <div class="stats-section borrows mb-5">
+
+  <h3 class="stats-title">📖 Borrows stats</h3>
+
+  <div class="row g-3">
+
+    <!-- <div class="col-md-3"> -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-dark">
+        <div class="card-body text-center">
+          <h6>Total Borrows</h6>
+          <h3>{{ totalBorrows }}</h3>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- <div class="col-md-3"> -->
+      
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-dark bg-warning">
+        <div class="card-body text-center">
+          <h6>Pending</h6>
+          <h3>{{ pendingBorrows }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3"> -->
+      
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-success">
+        <div class="card-body text-center">
+          <h6>Approved</h6>
+          <h3>{{ approvedBorrows }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3"> -->
+      
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-danger">
+        <div class="card-body text-center">
+          <h6>Rejected</h6>
+          <h3>{{ rejectedBorrows }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-md-3 mt-3"> -->
+      
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+      <div class="card shadow-sm text-white bg-info">
+        <div class="card-body text-center">
+          <h6>Returned</h6>
+          <h3>{{ returnedBorrows }}</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</div>

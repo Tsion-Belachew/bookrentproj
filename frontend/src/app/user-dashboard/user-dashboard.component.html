@@ -1,0 +1,45 @@
+<!-- ================= LOGOUT ================= -->
+<!-- <button class="btn btn-danger logout-btn" (click)="logout()">
+  Logout
+</button> -->
+
+<div class="container mt-3">
+
+  <h2 class="mb-4">🏠 User Dashboard</h2>
+
+  <!-- ================= DASHBOARD CARDS ================= -->
+  <div class="row">
+
+    <!-- TOTAL BORROWS -->
+    <div class="col-md-4">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body text-center">
+          <h5>Total Borrows</h5>
+          <h2>{{ totalBorrows }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENDING BORROWS -->
+    <div class="col-md-4">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body text-center">
+          <h5>Pending Borrows</h5>
+          <h2>{{ pendingBorrows }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURNED BORROWS -->
+    <div class="col-md-4">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body text-center">
+          <h5>Returned Books</h5>
+          <h2>{{ returnedBorrows }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

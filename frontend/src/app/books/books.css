@@ -1,0 +1,38 @@
+.container {
+  padding: 20px;
+}
+
+.form-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-box input {
+  padding: 8px;
+}
+
+.form-box button {
+  grid-column: span 3;
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+.table th {
+  background: #7c1b1b;
+}

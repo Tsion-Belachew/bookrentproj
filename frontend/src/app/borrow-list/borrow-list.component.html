@@ -1,0 +1,115 @@
+<h2 class="mb-3">📖 Borrow List</h2>
+
+<!-- 🔍 SEARCH -->
+<div class="mb-3">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="🔍 Search by user, book, or status..."
+    [(ngModel)]="searchText"
+  />
+</div>
+<div *ngIf="overdueExists" class="alert alert-danger">
+  ⚠ You have overdue books. Please return them first.
+</div>
+
+<div class="table-responsive">
+<table class="table table-striped table-hover" border="1" width="100%">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>User</th>
+      <th>Book Title</th>
+      <th>Borrow Date</th>
+      <th>Return Date</th>
+      <th>Request Status</th>
+      <th>Borrow Status</th>
+      <th>Due Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let b of filteredBorrows()"
+        [ngClass]="{
+          'table-danger': isOverdue(b),
+          'table-success': b.returnDate,
+          'table-warning': b.requestStatus === 'PENDING'
+        }">
+
+      <td>{{ b.id }}</td>
+
+<td>{{ b.user?.userName || b.user?.email }}</td>
+
+      <td>{{ b.book?.title }}</td>
+
+      <td>{{ b.borrowDate ? (b.borrowDate | date:'mediumDate') : '-' }}</td>
+
+      <td>{{ b.returnDate ? (b.returnDate | date:'mediumDate') : '-' }}</td>
+
+      <!-- Request Status -->
+      <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-warning text-dark': b.requestStatus === 'PENDING',
+            'bg-success': b.requestStatus === 'APPROVED',
+            'bg-danger': b.requestStatus === 'REJECTED'
+          }">
+          {{ b.requestStatus }}
+        </span>
+      </td>
+
+      <!-- Borrow Status -->
+      <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-primary': b.borrowStatus === 'BORROWED',
+            'bg-success': b.borrowStatus === 'RETURNED'
+          }">
+          {{ b.borrowStatus }}
+        </span>
+      </td>
+
+      <!-- Due Date (SAFE VERSION) -->
+      <td>
+        <span
+          [ngClass]="{
+            'text-danger fw-bold': isOverdue(b),
+            'text-dark': isNotOverdue(b)
+          }">
+
+          {{ b.dueDate ? (b.dueDate | date:'mediumDate') : '-' }}
+
+        </span>
+      </td>
+
+      <!-- Actions -->
+      <td>
+
+        <button *ngIf="role === 'ADMIN' && b.requestStatus === 'PENDING'"
+                class="btn btn-success btn-sm me-1"
+                (click)="approve(b.id)">
+          Approve
+        </button>
+
+        <button *ngIf="role === 'ADMIN' && b.requestStatus === 'PENDING'"
+                class="btn btn-danger btn-sm me-1"
+                (click)="reject(b.id)">
+          Reject
+        </button>
+
+        <!-- <button *ngIf="role === 'ADMIN'"
+                class="btn btn-dark btn-sm"
+                (click)="deleteBorrow(b.id)">
+          Delete
+        </button> -->
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+</div>

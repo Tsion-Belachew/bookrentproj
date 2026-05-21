@@ -1,0 +1,72 @@
+<div class="layout">
+
+  <!-- HEADER (optional global header) -->
+  <app-header></app-header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar"
+         [class.closed]="!isSidebarOpen"> 
+
+      <h4 class="mb-4 sidebar-title">
+        <i class="bi bi-book"></i> Book Rental
+      </h4>
+
+      <hr>
+
+      <ul class="nav flex-column">
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin">Dashboard</a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin/users">Users</a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin/books">Books</a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin/borrow-list">
+            Borrow List
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <div class="topbar d-flex justify-content-between align-items-center p-3 bg-light shadow-sm">
+
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- HAMBURGER -->
+          <button class="btn btn-outline-dark btn-sm"
+                  (click)="toggleSidebar()">
+            ☰
+          </button>
+
+          <h5 class="m-0">👨‍💼 Admin Dashboard</h5>
+
+        </div>
+
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

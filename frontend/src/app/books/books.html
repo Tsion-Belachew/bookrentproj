@@ -1,0 +1,168 @@
+<div class="container mt-3">
+
+  <h3>📚 Books Management</h3>
+
+  <!-- ADD BOOK BUTTON -->
+  <div class="d-flex justify-content-end mb-3"> 
+  <button class="btn btn-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#bookModal">
+    Add Book
+  </button>
+
+</div>
+
+  <!-- BOOK MODAL -->
+  <div class="modal fade"
+       id="bookModal"
+       tabindex="-1"
+       aria-hidden="true">
+
+    <div class="modal-dialog modal-lg">
+
+      <div class="modal-content">
+
+        <!-- MODAL HEADER -->
+        <div class="modal-header">
+
+          <h5 class="modal-title">
+            {{ book.id ? 'Update Book' : 'Add Book' }}
+          </h5>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal">
+          </button>
+
+        </div>
+
+        <!-- MODAL BODY -->
+        <div class="modal-body">
+
+          <!-- YOUR FORM (UNCHANGED) -->
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.title"
+                 placeholder="Book Title">
+
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.author"
+                 placeholder="Author">
+
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.isbn"
+                 placeholder="ISBN">
+
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.category"
+                 placeholder="Category">
+
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.edition"
+                 placeholder="Edition">
+
+          <input class="form-control mb-2"
+                 type="number"
+                 [(ngModel)]="book.yearPublished"
+                 placeholder="yearPublished">
+
+          <input class="form-control mb-2"
+                 type="number"
+                 [(ngModel)]="book.quantity"
+                 placeholder="Quantity">
+
+          <select class="form-control mb-2"
+                  [(ngModel)]="book.status">
+
+            <option value="AVAILABLE">AVAILABLE</option>
+            <option value="NOT_AVAILABLE">NOT AVAILABLE</option>
+
+          </select>
+
+        </div>
+
+        <!-- MODAL FOOTER -->
+        <div class="modal-footer">
+
+          <button class="btn btn-primary"
+                  (click)="saveBook()">
+
+            {{ book.id ? 'Update Book' : 'ADD BOOK' }}
+
+          </button>
+
+          <button class="btn btn-secondary"
+                  (click)="resetForm()">
+
+            Clear
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOOKS TABLE -->
+  <table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Category</th>
+        <th>Edition</th>
+        <th>yearPublished</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let b of books">
+
+        <td>{{ b.id }}</td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.isbn }}</td>
+        <td>{{ b.category }}</td>
+        <td>{{ b.edition }}</td>
+        <td>{{ b.yearPublished }}</td>
+        <td>{{ b.quantity }}</td>
+        <td>{{ b.status }}</td>
+
+        <td>
+
+          <!-- EDIT BUTTON -->
+          <button class="btn btn-sm btn-warning me-2"
+                  (click)="editBook(b)"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookModal">
+
+            Edit
+
+          </button>
+
+          <!-- DELETE BUTTON -->
+          <button class="btn btn-sm btn-danger"
+                  (click)="deleteBook(b.id)">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

@@ -1,0 +1,97 @@
+.topbar {
+  display: flex ;
+  flex-direction: row ;
+  justify-content: space-between ;
+  align-items: center ;
+
+  width: 100% ;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: 1000;
+
+  background: transparent;
+}
+
+/* LOGO */
+.logo-img {
+  height: 50px;
+  width: 80px;
+    border-radius: 20px;
+
+}
+
+/* RIGHT SIDE CONTAINER */
+.right-side {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-left: auto; /* 🔥 pushes everything right */
+}
+
+/* BUTTON GROUP */
+.center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* AUTH BUTTONS */
+.auth-btn {
+  padding: 12px 28px;
+  border: black;
+  border-radius: 20px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  color: black;
+  background: #F0F0F0;
+}
+
+/* SIGNUP BUTTON */
+.auth-btn.signup {
+  background: #F0F0F0;
+}
+
+/* HAMBURGER */
+.hamburger {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: f0f0f0;
+  border: none;
+
+  cursor: pointer;
+}
+
+.hamburger:hover {
+  transform: none ;
+  box-shadow: none ;
+  background: #F0F0F0 ;
+}
+
+/* DROPDOWN */
+.menu {
+  position: absolute;
+  top: 65px;
+  right: 16px;
+
+  width: 120px;
+
+  background: silver;
+  border-radius: 10px;
+
+  padding: 6px 0;
+
+  z-index: 3000;
+}

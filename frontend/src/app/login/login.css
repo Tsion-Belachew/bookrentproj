@@ -1,0 +1,37 @@
+.login-box {
+  width: 380px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  background-color: white;
+
+  margin: 120px auto; /* centers horizontally + pushes down */
+}
+
+.login-box input {
+  width: 90%;
+  padding: 10px;
+  margin: 5px 0;
+}
+
+.login-box button {
+  width: 95%;
+  padding: 10px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background-color: #125aa0;
+}
+
+.login-page {
+  height: 100vh;
+  /* background: url('/assets/book1.jpg') center/cover no-repeat; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

@@ -1,0 +1,42 @@
+#wrapper {
+  display: flex;
+}
+
+#sidebar-wrapper a {
+  border: none;
+}
+
+#sidebar-wrapper a:hover {
+  background-color: silver;
+  cursor: pointer;
+}
+
+/* #logout-btn {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+} */
+.stats-section + .stats-section {
+  margin-top: 150px; /* space BETWEEN sections */
+}
+.card {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.row {
+  gap: 15px;   /* 🔥 space between cards */
+}
+
+.stats-title {
+  text-align: left;
+  width: 100%;
+  padding-left: 30px;
+  font-weight: 600;
+}

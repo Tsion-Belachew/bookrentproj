@@ -1,0 +1,289 @@
+/* ================= NAVBAR =================
+.navbar {
+  background: #0f172a;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+================= HERO ================= 
+.hero {
+  background: 
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('/assets/zibooks.png') center/cover no-repeat;
+
+  min-height: 100vh;
+  color: rgba(224, 224, 235, 0.9);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 30px 20px;
+  margin: 0;
+}
+
+
+ ================= BOOKS (GLASS SECTION) ================= 
+.books-section {
+  background: none;
+  padding: 40px;
+  border-radius: 12px;
+
+  width: 100%;
+  max-width: 1000px;
+
+  text-align: center;
+  margin-top: 50px;
+}
+
+ GRID 
+.book-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+ CARD GLASS 
+.book-card {
+  width: 150px;
+
+  background: none;
+  backdrop-filter:transparent;
+
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+
+IMAGE 
+
+.book-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  
+}
+
+
+.contact-section input,
+.contact-section textarea {
+  display: block;
+  margin: 10px auto;
+  width: 300px;
+  padding: 8px;
+}
+
+.contact-section button {
+  padding: 8px 15px;
+  background: #0f172a;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.hero h1 {
+  width: 100%;
+  text-align: left;
+
+  padding-left: 60px;
+  margin-top: 40px;
+
+  font-size: 28px;
+  font-weight: bold;
+
+  color: darkred;
+}  */
+
+/* GENERAL */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* HERO */
+.hero {
+   position: relative;
+  height: 90vh;
+  background: linear-gradient(to right, var(--bg-left), var(--bg-right));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+   overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.primary {
+  background: white;
+  color: #2563eb;
+}
+
+.secondary {
+  border: 2px solid white;
+  color: white;
+}
+
+/* FEATURES */
+.features {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #f1f5f9;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* BOOKS */
+.books {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.book-card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    height: 260px;
+}
+
+.book-card img {
+  width: 100%;
+    height: 275px;        /* fixed image height */
+object-fit: cover;  
+  border-radius: 8px;
+}
+
+/* STEPS */
+.steps {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.step-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+/* CTA */
+.cta {
+  padding: 60px;
+  text-align: center;
+  background: #2563eb;
+  color: white;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #1e293b;
+  color: white;
+}
+
+/* BIG LEFT CIRCLE */
+.hero::before {
+  content: "";
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  background: var(--blue-soft);
+  border-radius: 50%;
+
+  top: -150px;
+  left: -150px;
+
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* RIGHT FADED SHAPE */
+.hero::after {
+  content: "";
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  background: white;
+  border-radius: 50%;
+
+  bottom: -200px;
+  right: -200px;
+
+  opacity: 0.3;
+  z-index: 0;
+}
+.hero-container,
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .shape1 {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--blue-light);
+  border-radius: 50%;
+  top: 20%;
+  left: 10%;
+  opacity: 0.4;
+}
+
+.hero .shape2 {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: var(--blue-soft);
+  border-radius: 50%;
+  bottom: 15%;
+  left: 30%;
+  opacity: 0.3;
+}
