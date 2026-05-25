@@ -25,7 +25,8 @@ export class BooksComponent implements OnInit {
     category: '',
     edition: '',
     yearPublished: 0,
-  status: 'AVAILABLE'
+  status: 'AVAILABLE',
+  price: 0
   };
 
 private api = 'http://localhost:8080/api/books';
@@ -120,6 +121,7 @@ private api = 'http://localhost:8080/api/books';
       edition: '',
       yearPublished: 0,
       status: 'AVAILABLE',
+      price: 0
     };
   }
 

@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// BORROW API
+
 @RestController
 @RequestMapping("/api/borrow")
 @CrossOrigin(origins = "http://localhost:4200")
@@ -19,6 +21,18 @@ public class BorrowController {
 
     public BorrowController(BorrowService borrowService) {
         this.borrowService = borrowService;
+    }
+
+    // ================= ADMIN: APPROVE =================
+    @PutMapping("/approve/{id}") // ✅ FIXED
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Borrow> approveBorrow(
+            @PathVariable Integer id,
+            @RequestParam String method
+    ) {
+        return ResponseEntity.ok(
+                borrowService.approveBorrow(id, method)
+        );
     }
 
     // ================= ADMIN: GET ALL BORROWS =================
@@ -37,7 +51,6 @@ public class BorrowController {
                 .getContext()
                 .getAuthentication()
                 .getName();
-                
 
         return ResponseEntity.ok(
                 borrowService.getMyBorrowsByEmail(email)
@@ -47,7 +60,8 @@ public class BorrowController {
     // ================= USER: REQUEST BORROW =================
     @PostMapping("/request/{bookId}")
     @PreAuthorize("hasRole('USER')")
-    public ResponseEntity<Borrow> requestBorrow(@PathVariable Integer bookId) {
+    public ResponseEntity<Borrow> requestBorrow(@PathVariable Integer bookId,         @RequestParam String method
+) {
 
         String email = SecurityContextHolder
                 .getContext()
@@ -55,7 +69,7 @@ public class BorrowController {
                 .getName();
 
         return ResponseEntity.ok(
-                borrowService.borrowBookByEmail(bookId, email)
+                borrowService.borrowBookByEmail(bookId, email, method)
         );
     }
 
@@ -65,15 +79,6 @@ public class BorrowController {
     public ResponseEntity<Borrow> returnBook(@PathVariable Integer borrowId) {
         return ResponseEntity.ok(
                 borrowService.returnBook(borrowId)
-        );
-    }
-
-    // ================= ADMIN: APPROVE =================
-    @PutMapping("/approve/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Borrow> approve(@PathVariable Integer id) {
-        return ResponseEntity.ok(
-                borrowService.approveBorrow(id)
         );
     }
 

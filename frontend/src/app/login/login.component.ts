@@ -27,47 +27,54 @@ export class LoginComponent {
   // LOGIN
   // ========================
   login() {
-    this.authService.login({
-      email: this.email,
-      password: this.password
-    }).subscribe({
+  const data = {
+    email: this.email,
+    password: this.password
+  };
 
-      next: (res) => {
+  this.authService.login(data).subscribe({
 
-        console.log("LOGIN RESPONSE >>>", res);
+    next: (res) => {
 
-        // ================= NORMALIZE ROLE =================
-        const role = (res.role || '').toUpperCase().trim();
-        console.log("NORMALIZED ROLE =", role);
+      console.log("LOGIN RESPONSE >>>", res);
 
-        this.message = "Login successful";
+      const role = (res.role || '').toUpperCase().trim();
+      // console.log("NORMALIZED ROLE =", role);
 
-        // ================= REDIRECT =================
-        if (role.includes('ADMIN')) {
-          this.router.navigate(['/admin']);
-        } else {
-          this.router.navigate(['/user/dashboard']);
-        }
-      },
+      // ✅ SAVE AUTH DATA (IMPORTANT for dashboard)
+      localStorage.setItem('token', res.token);
+      localStorage.setItem('role', res.role);
 
-      error: (err) => {
-        console.error("Login error:", err);
-    if (err.error?.message) {
-    this.message = err.error.message;   // 
-  }
-        else if (typeof err.error === 'string') {
-          this.message = err.error;
-        } else if (err.status === 0) {
-          this.message = "Cannot connect to server";
-        } else {
-          this.message = "Invalid credentials";
-        }
-        
+      this.message = "Login successful";
+
+      // ================= REDIRECT =================
+      const target = role.includes('ADMIN')
+        ? '/admin-dashboard'
+        : '/user/dashboard';
+
+      this.router.navigate([target]).then(() => {
+        // optional refresh trigger (safe)
+         setTimeout(() => {
+      window.dispatchEvent(new Event('dashboard-refresh'));
+    }, 200);
+  });
+    },
+
+    error: (err) => {
+      console.error("Login error:", err);
+
+      if (err.error?.message) {
+        this.message = err.error.message;
+      } else if (typeof err.error === 'string') {
+        this.message = err.error;
+      } else if (err.status === 0) {
+        this.message = "Cannot connect to server";
+      } else {
+        this.message = "Invalid credentials";
       }
-    });
-  }
-
-  // ========================
+    }
+  });
+}// ========================
   // NAV TO SIGNUP
   // ========================
   goToSignup() {

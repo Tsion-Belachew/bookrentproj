@@ -10,18 +10,21 @@ import {
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
   private router = inject(Router);
+  private authService = inject(AuthService);
+
   private isLoggingOut = false;
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
     console.log("🔐 INTERCEPTOR CALLED:", req.url);
 
-    // ✅ Skip auth endpoints ONLY (important fix)
+    // ✅ Skip auth endpoints ONLY
     if (
       req.url.includes('/api/auth/login') ||
       req.url.includes('/api/auth/signup')
@@ -33,13 +36,13 @@ export class AuthInterceptor implements HttpInterceptor {
 
     console.log("TOKEN:", token);
 
-    // ❌ If no token, DO NOT break request (just continue)
+    // ❌ No token → continue request safely
     if (!token) {
       console.log("❌ NO TOKEN FOUND");
       return next.handle(req);
     }
 
-    // ✅ attach token
+    // ✅ Attach token
     const authReq = req.clone({
       setHeaders: {
         Authorization: `Bearer ${token}`
@@ -51,12 +54,16 @@ export class AuthInterceptor implements HttpInterceptor {
     return next.handle(authReq).pipe(
       catchError((error: HttpErrorResponse) => {
 
-        if ((error.status === 401 || error.status === 403) && !this.isLoggingOut) {
+        console.log("🚨 HTTP ERROR:", error);
 
-          console.log("🚨 Session expired or invalid token");
+        // ✅ Only logout on unauthorized
+        if (error.status === 401 && !this.isLoggingOut) {
 
           this.isLoggingOut = true;
 
+          console.log("🚨 Session expired or invalid token");
+
+          this.authService.logout(); // clears storage etc.
           localStorage.removeItem('token');
 
           this.router.navigate(['/login']);

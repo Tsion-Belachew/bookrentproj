@@ -27,6 +27,9 @@ public class Book {
 
     private String status;
 
+    @Column(name = "price")
+private Double price;
+
     // ================= RELATION: ONE BOOK → MANY BORROWS =================
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL)
     @JsonIgnore
@@ -104,6 +107,14 @@ public class Book {
         this.status = status;
     }
 
+    public Double getPrice() {
+    return price;
+}
+
+public void setPrice(Double price) {
+    this.price = price;
+}
+
     public List<Borrow> getBorrows() {
         return borrows;
     }
@@ -111,4 +122,5 @@ public class Book {
     public void setBorrows(List<Borrow> borrows) {
         this.borrows = borrows;
     }
+
 }

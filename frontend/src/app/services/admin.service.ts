@@ -25,4 +25,9 @@ export class AdminService {
   getBorrowStats(): Observable<any> {
     return this.http.get(`${this.baseUrl}/borrow/stats`);
   }
+
+   getRecentActivities() {
+    return this.http.get<any[]>('/api/admin/activities');
+  }
+
 }

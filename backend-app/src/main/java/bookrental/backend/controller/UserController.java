@@ -5,9 +5,9 @@ import bookrental.backend.service.UserService;
 import org.springframework.web.bind.annotation.*;
 //import org.springframework.http.ResponseEntity;
 
-
 import java.util.List;
 
+//USERS API
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(origins = "http://localhost:4200")

@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
-@Table(name = "borrow_records")
+@Table(name = "borrows")
 public class Borrow {
 
     @Id
@@ -27,6 +27,9 @@ public class Borrow {
     // ================= BOOK FLOW =================
     private String borrowStatus; 
     // BORROWED, RETURNED
+
+    @Column(name = "payment_method")
+private String paymentMethod; // WALLET / CARD
 
     // ================= RELATIONS =================
     @ManyToOne(fetch = FetchType.EAGER)
@@ -103,4 +106,12 @@ private User user;
     public void setBook(Book book) {
         this.book = book;
     }
+
+    public String getPaymentMethod() {
+    return paymentMethod;
+}
+
+public void setPaymentMethod(String paymentMethod) {
+    this.paymentMethod = paymentMethod;
+}
 }

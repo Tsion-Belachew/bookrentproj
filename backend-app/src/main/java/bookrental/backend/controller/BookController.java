@@ -9,6 +9,7 @@ import bookrental.backend.service.BookService;
 
 import org.springframework.security.access.prepost.PreAuthorize; 
 
+//BOOKLIST API
 @RestController
 @RequestMapping("/api/books")
 @CrossOrigin(origins = "http://localhost:4200")

@@ -19,20 +19,24 @@ public class BorrowService {
     private final BookRepository bookRepo;
     private final BorrowRepository borrowRepo;
     private final UserRepository userRepo;
+    private final TransactionService transactionService;
 
     public BorrowService(BookRepository bookRepo,
                          BorrowRepository borrowRepo,
-                         UserRepository userRepo) {
+                         UserRepository userRepo,
+                         TransactionService transactionService) {
         this.bookRepo = bookRepo;
         this.borrowRepo = borrowRepo;
         this.userRepo = userRepo;
+        this.transactionService = transactionService;
+
     }
 
     // =====================================================
     // USER: REQUEST BORROW
     // =====================================================
     @Transactional
-    public Borrow borrowBookByEmail(Integer bookId, String email) {
+    public Borrow borrowBookByEmail(Integer bookId, String email, String method) {
 
         Book book = bookRepo.findById(bookId)
                 .orElseThrow(() -> new RuntimeException("Book not found"));
@@ -81,7 +85,7 @@ public class BorrowService {
 
         borrow.setRequestStatus("PENDING");
         borrow.setBorrowStatus(null);
-
+        borrow.setPaymentMethod(method);
         return borrowRepo.save(borrow);
     }
 
@@ -89,7 +93,7 @@ public class BorrowService {
     // ADMIN: APPROVE (APPROVED = BORROWED LOGIC)
     // =====================================================
     @Transactional
-    public Borrow approveBorrow(Integer borrowId) {
+    public Borrow approveBorrow(Integer borrowId,  String method) {
 
         Borrow borrow = borrowRepo.findById(borrowId)
                 .orElseThrow(() -> new RuntimeException("Borrow not found"));
@@ -99,10 +103,27 @@ public class BorrowService {
         }
 
         Book book = borrow.getBook();
+            User user = borrow.getUser();
+
 
         if (book.getQuantity() <= 0) {
             throw new RuntimeException("Book not available");
         }
+
+ // 💳 PAYMENT LOGIC 
+    if ("WALLET".equals(method)) {
+        if (user.getWalletBalance() < book.getPrice()) {
+            throw new RuntimeException("Insufficient balance");
+        }
+        user.setWalletBalance(user.getWalletBalance() - book.getPrice());
+    }
+
+    // CARD → simulate success
+    // (you can randomize failure later)
+
+    // save transaction
+    transactionService.createTransaction(user, book, method);
+
 
         book.setQuantity(book.getQuantity() - 1);
 

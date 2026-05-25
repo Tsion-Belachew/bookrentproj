@@ -29,6 +29,9 @@ public class User {
     @Column(name = "session_id")  // table name
     private String sessionId;
 
+    @Column(name = "wallet_balance")
+private Double walletBalance = 0.0;
+
     private String role = "USER";       // USER or ADMIN
     private String status = "PENDING";  // PENDING or APPROVED
 
@@ -78,6 +81,9 @@ public class User {
     public List<Borrow> getBorrows() {
         return borrows;
     }
+    public Double getWalletBalance() {
+    return walletBalance;
+}
 
     // ================= SETTERS =================
 
@@ -112,6 +118,9 @@ public class User {
     public void setBorrows(List<Borrow> borrows) {
         this.borrows = borrows;
     }
+    public void setWalletBalance(Double walletBalance) {
+    this.walletBalance = walletBalance;
+}
 
     // ================= CLEANUP =================
 

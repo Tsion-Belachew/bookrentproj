@@ -37,7 +37,8 @@ export const routes: Routes = [
   // ADMIN ROUTES
   // =========================
   {
-    path: 'admin',
+      path: 'admin-dashboard',
+
     component: AdminLayoutComponent,
     canActivate: [authGuard],   // ✅ FIXED POSITION
 
