@@ -1,0 +1,158 @@
+package bookrental.backend.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import bookrental.backend.entity.User;
+import bookrental.backend.repository.UserRepository;
+import bookrental.backend.security.JwtService;
+import bookrental.backend.service.UserService;
+import bookrental.backend.dto.LoginRequest;
+import bookrental.backend.dto.LoginResponse;
+import bookrental.backend.dto.RegisterRequest;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseCookie;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import java.util.Map;
+import org.springframework.security.core.Authentication;
+
+@RestController
+@RequestMapping("/api/auth")
+@CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")  
+public class AuthController {
+
+    private final UserService userService;
+
+    public AuthController(UserService userService) {
+        this.userService = userService;
+    }
+
+    // ================= LOGIN =================
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+
+        System.out.println("LOGIN CONTROLLER HIT");
+        System.out.println("EMAIL: " + request.getEmail());
+
+        LoginResponse response = userService.login(
+                request.getEmail(),
+                request.getPassword());
+
+        // CREATE HTTP ONLY COOKIE
+        ResponseCookie cookie = ResponseCookie.from("token", response.getToken())
+                .httpOnly(true)
+                .secure(false) // set true in production (HTTPS)
+                .path("/")
+                .maxAge(24 * 60 * 60)
+                .sameSite("Lax")
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(response);
+    }
+
+    // ================= SIGNUP =================
+    @PostMapping("/signup")
+    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest req) {
+
+        try {
+            User user = new User();
+            user.setUserName(req.getUserName());
+            user.setPhoneNumber(req.getPhoneNumber());
+            user.setEmail(req.getEmail());
+            user.setPassword(req.getPassword());
+            user.setAuthority("USER");
+            user.setStatus("ACTIVE");
+
+            userService.signup(user);
+
+            return ResponseEntity.ok(Map.of(
+                    "message", "Signup successful"));
+
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(
+                    Map.of("message", e.getMessage()));
+        }
+    }
+
+    // ================= SEND OTP =================
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestBody Map<String, String> body) {
+
+        String email = body.get("email");
+
+        System.out.println("Forgot password request for: " + email);
+
+        userService.sendOtp(email);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "OTP sent successfully"));
+    }
+
+    // ================= VERIFY OTP =================
+    @PostMapping("/verify-otp")
+    public ResponseEntity<?> verifyOtp(@RequestBody Map<String, String> body) {
+
+        String email = body.get("email");
+        String otp = body.get("otp");
+
+        userService.verifyOtp(email, otp);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "OTP verified successfully"));
+    }
+
+    // ================= RESET PASSWORD =================
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> body) {
+
+        String email = body.get("email");
+        String newPassword = body.get("newPassword");
+        String otp = body.get("otp");
+
+        userService.resetPassword(email, otp, newPassword);
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Password reset successful"));
+    }
+
+    // ================= LOGOUT =================
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
+
+        ResponseCookie cookie = ResponseCookie.from("token", "")
+                .httpOnly(true)
+                .secure(false) // true in production (HTTPS)
+                .path("/")
+                .maxAge(0) // immediately delete cookie
+                .sameSite("Lax")
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(Map.of("message", "Logged out successfully"));
+    }
+
+    @GetMapping("/check")
+    public ResponseEntity<Boolean> checkAuth(Authentication authentication) {
+
+        if (authentication == null) {
+            return ResponseEntity.ok(false);
+        }
+
+        if (!authentication.isAuthenticated()) {
+            return ResponseEntity.ok(false);
+        }
+
+        if (authentication.getPrincipal() instanceof String principal
+                && principal.equals("anonymousUser")) {
+            return ResponseEntity.ok(false);
+        }
+
+        return ResponseEntity.ok(true);
+    }
+
+    
+}
