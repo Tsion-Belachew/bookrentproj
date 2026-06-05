@@ -1,0 +1,48 @@
+<div class="container mt-3 px-3">
+
+  <h2 class="mb-4 text-center text-md-start">
+    🏠 User Dashboard
+  </h2>
+
+  <!-- ================= DASHBOARD CARDS ================= -->
+  <div class="row g-3">
+
+    <!-- TOTAL BORROWS -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-white bg-primary h-100">
+        <div class="card-body text-center">
+
+          <h5 class="mb-2">Total Borrows</h5>
+          <h2 class="mb-0">{{ totalBorrows }}</h2>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PENDING BORROWS -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-white bg-warning h-100">
+        <div class="card-body text-center">
+
+          <h5 class="mb-2">Pending Borrows</h5>
+          <h2 class="mb-0">{{ pendingBorrows }}</h2>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURNED BORROWS -->
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body text-center">
+
+          <h5 class="mb-2">Returned Books</h5>
+          <h2 class="mb-0">{{ returnedBorrows }}</h2>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,44 @@
+<div class="topbar">
+
+  <!-- LEFT (LOGO) -->
+  <img src="assets/logozi.png" alt="Logo" class="logo-img">
+
+  <!-- RIGHT SIDE -->
+  <div class="right-side">
+
+     <!-- LANGUAGE SWITCHER -->
+    <div class="language-switcher">
+      <button (click)="setLanguage('en')">English</button>
+      <button (click)="setLanguage('am')">አማርኛ</button>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons" *ngIf="isHome()"> 
+      <button class="auth-btn" routerLink="/login">
+        {{ translations[currentLang].login }}
+      </button>
+      <button class="auth-btn signup" routerLink="/signup">
+        {{ translations[currentLang].signup }}
+      </button>
+    </div>
+
+    <!-- HAMBURGER -->
+<!-- <button class="auth-btn hamburger" (click)="toggleMenu()">☰</button>
+  </div>
+</div> -->
+
+
+<!-- <div class="menu" *ngIf="menuOpen">
+<!-- HOME LINK (hide on home page) 
+<a *ngIf="!isHome()"routerLink="/"routerLinkActive="active"
+(click)="closeMenu()">
+  Home
+</a><a routerLink="/about" (click)="closeMenu()">About Us</a> 
+<a routerLink="/contact" (click)="closeMenu()">Contact Us</a>
+
+<!-- If the page is NOT home show but if page is home hide 
+ <hr *ngIf="!isHome()" />
+
+<a *ngIf="!isHome()" (click)="logout()">Logout</a> 
+
+</div> -->

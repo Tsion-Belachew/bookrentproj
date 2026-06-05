@@ -1,0 +1,189 @@
+<div class="layout">
+
+  <!-- HEADER -->
+  <app-header></app-header>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" [class.closed]="!isSidebarOpen">
+
+      <hr>
+
+      <ul class="nav flex-column">
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin-dashboard">
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin-dashboard/users">
+            Users
+          </a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin-dashboard/books">
+            Books
+          </a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin-dashboard/borrow-list">
+            Borrow List
+          </a>
+        </li>
+
+        <li class="nav-item mb-2">
+          <a class="nav-link" routerLink="/admin-dashboard/reports">
+            Reports
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOPBAR -->
+      <div class="topbar d-flex justify-content-between align-items-center p-3 bg-light shadow-sm">
+
+        <!-- LEFT -->
+        <div class="d-flex align-items-center gap-2">
+
+          <button
+            class="btn btn-outline-dark btn-sm"
+            (click)="toggleSidebar()">
+            ☰
+          </button>
+
+          <h5 class="m-0">👨‍💼 Admin Dashboard</h5>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="d-flex align-items-center gap-3">
+
+          <!-- 🔔 NOTIFICATIONS (FIXED) -->
+          <div class="dropdown">
+
+            <button
+              class="btn btn-light position-relative"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
+
+              <i class="bi bi-bell fs-5"></i>
+
+              <!-- BADGE -->
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                {{ notifications?.length || 0 }}
+
+              </span>
+
+            </button>
+
+            <!-- DROPDOWN -->
+            <ul class="dropdown-menu dropdown-menu-end">
+
+              <!-- EMPTY STATE -->
+              <li *ngIf="!notifications || notifications.length === 0">
+                <span class="dropdown-item text-muted">
+                  No notifications
+                </span>
+              </li>
+
+              <!-- REAL NOTIFICATIONS -->
+              <li *ngFor="let n of notifications">
+
+                <span class="dropdown-item">
+
+                  <!-- message from backend -->
+                  {{ n.message }}
+
+                  <br>
+
+                  <small class="text-muted">
+                    {{ n.createdAt | date:'short' }}
+                  </small>
+
+                </span>
+
+              </li>
+
+            </ul>
+
+          </div>
+
+          <!-- 👤 PROFILE -->
+          <div class="dropdown">
+
+            <button
+              class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
+
+              <img
+                [src]="profileImage"
+                class="profile-img"
+                alt="profile" />
+
+              <span>{{ username }}</span>
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+
+              <li>
+                <a class="dropdown-item" routerLink="/admin-dashboard/profile">
+                  👤 View Profile
+                </a>
+              </li>
+
+              <li>
+                <a class="dropdown-item" routerLink="/admin-dashboard/settings">
+                  ⚙️ Settings
+                </a>
+              </li>
+
+              <li>
+                <label class="dropdown-item" style="cursor:pointer;">
+                  📷 Change Photo
+                  <input type="file" hidden (change)="onImageChange($event)">
+                </label>
+              </li>
+
+              <li><hr class="dropdown-divider"></li>
+
+              <li>
+                <button class="dropdown-item text-danger" (click)="logout()">
+                  🚪 Logout
+                </button>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

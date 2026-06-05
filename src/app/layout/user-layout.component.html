@@ -1,0 +1,25 @@
+<div class="layout">
+
+  <!-- HEADER (TOP RIGHT HAMBURGER INSIDE HERE) -->
+  <app-header></app-header>
+
+  <!-- BODY SECTION -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <!-- <h3 class="logo">📚 BookRental</h3> -->
+
+      <a routerLink="/user/dashboard" class="nav-item">🏠 Dashboard</a>
+      <a routerLink="/user/books" class="nav-item">📖 Books</a>
+      <a routerLink="/user/my-borrows" class="nav-item">📋 My Borrows</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

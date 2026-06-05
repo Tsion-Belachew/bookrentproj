@@ -1,0 +1,14 @@
+.container {
+  max-width: 1000px;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.logout-btn {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+}

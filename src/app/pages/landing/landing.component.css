@@ -1,0 +1,145 @@
+/* ================= GLOBAL ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 90vh;
+  padding: 40px 20px;
+
+  background: url('/assets/zibooks.png') center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  color: white;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 700px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #cbd5f5;
+  line-height: 1.5;
+}
+
+/* ================= FEATURES ================= */
+
+.features {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.features h2 {
+  margin-bottom: 20px;
+}
+
+/* ================= BOOKS ================= */
+
+.books {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* images responsive fix */
+.books img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* ================= STEPS ================= */
+
+.steps {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* ================= CTA ================= */
+
+.cta {
+  padding: 60px 20px;
+  text-align: center;
+  background: #1e293b;
+  color: white;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #0f172a;
+  color: white;
+}
+
+/* ================= GLOBAL RESPONSIVENESS ================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+
+  .hero {
+    min-height: 70vh;
+    padding: 30px 15px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 60vh;
+    padding: 25px 15px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .cta h2 {
+    font-size: 20px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+  .hero {
+    min-height: 55vh;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .books img {
+    max-height: 160px;
+  }
+
+  .cta {
+    padding: 40px 15px;
+  }
+}

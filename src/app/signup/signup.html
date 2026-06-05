@@ -1,0 +1,62 @@
+<div class="signup-page d-flex justify-content-center align-items-center min-vh-100 p-3">
+
+  <div class="d-flex justify-content-center align-items-center w-100">
+
+    <div class="card shadow-lg p-4 w-100"
+         style="max-width: 400px; border-radius: 15px;">
+
+      <h3 class="text-center mb-4">Create Account</h3>
+
+      <form (ngSubmit)="signup()" #f="ngForm">
+
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text"
+                 class="form-control"
+                 [(ngModel)]="user.userName"
+                 name="userName"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text"
+                 class="form-control"
+                 [(ngModel)]="user.phoneNumber"
+                 name="phoneNumber"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email"
+                 class="form-control"
+                 [(ngModel)]="user.email"
+                 name="email"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password"
+                 class="form-control"
+                 [(ngModel)]="user.password"
+                 name="password"
+                 required>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">
+          Sign Up
+        </button>
+
+      </form>
+
+      <p class="text-center mt-3 text-success">
+        {{ message }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

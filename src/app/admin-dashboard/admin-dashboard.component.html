@@ -1,0 +1,164 @@
+<!-- ================= OVERVIEW SECTION ================= -->
+<div class="stats-section overview mb-5 px-2 px-md-0">
+
+  <h3 class="stats-title text-center text-md-start">
+    <i class="bi bi-speedometer2"></i> Overview
+  </h3>
+
+  <div class="row g-3">
+
+    <!-- USERS -->
+    <div class="col-12 col-sm-6 col-md-3 d-flex">
+      <div class="stat-card w-100">
+
+        <div class="stat-top text-primary">
+          <i class="bi bi-people-fill"></i>
+        </div>
+
+        <h6>Total Users</h6>
+        <h3>{{ totalUsers }}</h3>
+        <p class="stat-sub">Registered users</p>
+
+      </div>
+    </div>
+
+    <!-- BOOKS -->
+    <div class="col-12 col-sm-6 col-md-3 d-flex">
+      <div class="stat-card w-100">
+
+        <div class="stat-top text-success">
+          <i class="bi bi-book-fill"></i>
+        </div>
+
+        <h6>Total Books</h6>
+        <h3>{{ totalBooks }}</h3>
+        <p class="stat-sub">Available in system</p>
+
+      </div>
+    </div>
+
+    <!-- BORROWS -->
+    <div class="col-12 col-sm-6 col-md-3 d-flex">
+      <div class="stat-card w-100">
+
+        <div class="stat-top text-warning">
+          <i class="bi bi-journal-arrow-down"></i>
+        </div>
+
+        <h6>Total Borrows</h6>
+        <h3>{{ totalBorrows }}</h3>
+        <p class="stat-sub">All time activity</p>
+
+      </div>
+    </div>
+
+    <!-- ACTIVE BORROWS -->
+    <div class="col-12 col-sm-6 col-md-3 d-flex">
+      <div class="stat-card w-100">
+
+        <div class="stat-top text-danger">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+
+        <h6>Active Borrows</h6>
+        <h3>{{ activeBorrows }}</h3>
+        <p class="stat-sub">Currently borrowed</p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= ACTIVITY SECTION ================= -->
+<div class="activity-section px-2 px-md-0">
+
+  <!-- TITLE -->
+  <h2 class="section-title text-center text-md-start">
+    Recent Activities
+  </h2>
+
+  <!-- FILTER BAR -->
+  <div class="activity-header d-flex flex-column flex-lg-row gap-3 justify-content-between">
+
+    <!-- FILTERS LEFT -->
+    <div class="filters d-flex flex-column flex-sm-row gap-2 w-100">
+
+      <div class="input-group w-100">
+        <span class="input-group-text">
+          <i class="bi bi-funnel"></i>
+        </span>
+
+        <select class="form-select" [(ngModel)]="filterType">
+          <option value="">All Activities</option>
+          <option value="BORROW">Borrow</option>
+          <option value="RETURN">Return</option>
+          <option value="USER">User</option>
+        </select>
+      </div>
+
+      <div class="input-group w-100">
+        <span class="input-group-text">
+          <i class="bi bi-calendar-date"></i>
+        </span>
+
+        <input type="date" class="form-control" [(ngModel)]="filterDate">
+      </div>
+
+    </div>
+
+    <!-- ACTIONS RIGHT -->
+    <div class="actions d-flex flex-column flex-sm-row gap-2 w-100 w-lg-auto">
+
+      <div class="input-group search-box w-100">
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search activity..."
+          [(ngModel)]="searchText"
+        />
+      </div>
+
+      <button class="btn btn-primary w-100 w-sm-auto" (click)="uploadFile()">
+        <i class="bi bi-upload"></i> Upload
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ================= ACTIVITY LIST ================= -->
+  <div class="activity-box mt-3">
+
+    <div class="activity-item d-flex gap-3 flex-wrap flex-sm-nowrap"
+         *ngFor="let a of filteredActivities"
+         @fadeInUp>
+
+      <!-- ICON -->
+      <div class="activity-icon-wrapper flex-shrink-0">
+        <i class="bi" [ngClass]="getActivityIcon(a.type)"></i>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="flex-grow-1">
+
+        <p class="activity-text mb-1">
+          {{ a.message }}
+        </p>
+
+        <span class="activity-date text-muted small">
+          <i class="bi bi-clock"></i>
+          {{ a.createdAt | date:'medium' }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

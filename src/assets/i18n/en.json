@@ -1,0 +1,34 @@
+{
+  "HOME": {
+    "TITLE": "Welcome",
+    "DESCRIPTION": "This is the home page"
+  },
+  "NAV": {
+    "HOME": "Home",
+    "ABOUT": "About",
+    "CONTACT": "Contact"
+  },
+
+
+  "LOGIN": {
+    "TITLE": "Book Rental System",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "Enter email",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter password",
+    "BUTTON": "Login",
+    "FORGOT_PASSWORD": "Forgot Password?",
+    "SIGNUP": "Sign up",
+  
+
+"ENTER_EMAIL_OTP": "Enter your email",
+"SEND_OTP": "Send OTP",
+"ENTER_OTP": "Enter OTP",
+"OTP_PLACEHOLDER": "Enter OTP",
+"NEW_PASSWORD": "New Password",
+"NEW_PASSWORD_PLACEHOLDER": "Enter new password",
+"RESET_PASSWORD": "Reset Password"
+}
+}
+
+

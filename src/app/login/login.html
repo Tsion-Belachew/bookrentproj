@@ -1,0 +1,152 @@
+<div class="login-page d-flex justify-content-center align-items-center min-vh-100 p-3">
+
+  <div class="login-box w-100 p-3 p-md-4 shadow rounded bg-white"
+       style="max-width: 400px;">
+
+    <!-- LOGO -->
+    <div class="text-center mb-3">
+      <img
+        src="assets/logozi.png"
+        alt="Logo"
+        class="img-fluid"
+        style="max-width: 100px;"
+      />
+    </div>
+
+    <!-- TITLE -->
+    <h1 class="text-center mb-3">
+      {{ 'LOGIN.TITLE' | translate }}
+    </h1>
+
+    <!-- LOGIN FORM -->
+    <form (ngSubmit)="login()">
+
+      <!-- EMAIL -->
+      <label class="form-label w-100 text-start">
+        {{ 'LOGIN.EMAIL' | translate }}
+      </label>
+
+      <input
+        class="form-control mb-3"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        placeholder="{{ 'LOGIN.EMAIL_PLACEHOLDER' | translate }}"
+        required
+      />
+
+      <!-- PASSWORD -->
+      <label class="form-label w-100 text-start">
+        {{ 'LOGIN.PASSWORD' | translate }}
+      </label>
+
+      <input
+        class="form-control mb-2"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        placeholder="{{ 'LOGIN.PASSWORD_PLACEHOLDER' | translate }}"
+        required
+      />
+
+      <!-- LOGIN BUTTON -->
+      <button type="submit" class="btn btn-primary w-100 mt-2">
+        {{ 'LOGIN.BUTTON' | translate }}
+      </button>
+
+    </form>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="text-end mt-2">
+      <a href="javascript:void(0)"
+         class="small text-primary text-decoration-none"
+         (click)="showForgot = !showForgot; step = 0">
+
+        {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+
+      </a>
+    </div>
+
+    <!-- OTP RESET PANEL -->
+    <div *ngIf="showForgot" class="mt-3 pt-3 border-top">
+
+      <!-- STEP 0 -->
+      <div *ngIf="step === 0">
+
+        <label class="form-label text-start w-100">
+          {{ 'LOGIN.ENTER_EMAIL_OTP' | translate }}
+        </label>
+
+        <input
+          class="form-control mb-2"
+          type="email"
+          [(ngModel)]="forgotEmail"
+          name="forgotEmail"
+          placeholder="{{ 'LOGIN.EMAIL_PLACEHOLDER' | translate }}"
+        />
+
+        <button class="btn btn-warning w-100" type="button" (click)="sendOtp()">
+          {{ 'LOGIN.SEND_OTP' | translate }}
+        </button>
+
+      </div>
+
+      <!-- STEP 1 -->
+      <div *ngIf="step === 1">
+
+        <label class="form-label text-start w-100">
+          {{ 'LOGIN.ENTER_OTP' | translate }}
+        </label>
+
+        <input
+          class="form-control mb-2"
+          type="text"
+          [(ngModel)]="otp"
+          name="otp"
+          placeholder="{{ 'LOGIN.OTP_PLACEHOLDER' | translate }}"
+        />
+
+        <button class="btn btn-primary w-100" type="button" (click)="verifyOtp()">
+          {{ 'LOGIN.VERIFY_OTP' | translate }}
+        </button>
+
+      </div>
+
+      <!-- STEP 2 -->
+      <div *ngIf="step === 2">
+
+        <label class="form-label text-start w-100">
+          {{ 'LOGIN.NEW_PASSWORD' | translate }}
+        </label>
+
+        <input
+          class="form-control mb-2"
+          type="password"
+          [(ngModel)]="newPassword"
+          name="newPassword"
+          placeholder="{{ 'LOGIN.NEW_PASSWORD_PLACEHOLDER' | translate }}"
+        />
+
+        <button class="btn btn-success w-100" type="button" (click)="resetPassword()">
+          {{ 'LOGIN.RESET_PASSWORD' | translate }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="mt-3 pt-3 border-top text-center">
+      <a routerLink="/signup">
+        {{ 'LOGIN.SIGNUP' | translate }}
+      </a>
+    </div>
+
+    <!-- MESSAGE -->
+    <p class="text-center mt-2">
+      {{ message }}
+    </p>
+
+  </div>
+
+</div>

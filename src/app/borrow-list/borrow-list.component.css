@@ -1,0 +1,88 @@
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  min-width: 900px;
+}
+
+/* ================= RESPONSIVE TABLE FIX ================= */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* KEEP TABLE CLEAN ON DESKTOP */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ================= MOBILE IMPROVEMENTS ================= */
+@media (max-width: 992px) {
+
+  table {
+    min-width: 800px; /* slightly reduce overflow pressure */
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  /* allow smoother scroll instead of breaking layout */
+  table {
+    min-width: 700px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .form-control {
+    font-size: 14px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  td, th {
+    font-size: 13px;
+  }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  table {
+    min-width: 650px;
+  }
+
+  td, th {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .btn {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+  }
+
+  h2 {
+    font-size: 16px;
+    text-align: center;
+  }
+}

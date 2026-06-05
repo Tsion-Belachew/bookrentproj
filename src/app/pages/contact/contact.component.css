@@ -1,0 +1,30 @@
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+
+  background: url('/assets/book9.jpg') center/cover no-repeat;
+  background-size: cover;
+}
+
+/* dark overlay */
+.contact-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+/* card stays above background */
+.contact-page .card {
+  position: relative;
+  z-index: 1;
+
+  width: 350px;
+  background: white;   /* IMPORTANT: keep card white */
+  border-radius: 12px;
+}

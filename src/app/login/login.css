@@ -1,0 +1,87 @@
+
+/* ================= PAGE LAYOUT ================= */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #f8fafc;
+}
+
+/* ================= LOGIN BOX ================= */
+.login-box {
+  width: 100%;
+  max-width: 420px;   /* responsive limit */
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  background-color: white;
+}
+
+/* ================= INPUTS ================= */
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  box-sizing: border-box;
+}
+
+/* ================= BUTTONS ================= */
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.2s ease;
+}
+
+.login-box button:hover {
+  background-color: #125aa0;
+}
+
+/* ================= MOBILE FIX ================= */
+@media (max-width: 768px) {
+
+  .login-box {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .form-label {
+    font-size: 14px;
+  }
+
+  .login-box button {
+    font-size: 14px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  .login-page {
+    padding: 10px;
+  }
+
+  .login-box {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+
+  .login-box button {
+    font-size: 13px;
+    padding: 9px;
+  }
+}

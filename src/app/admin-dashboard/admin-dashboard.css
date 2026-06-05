@@ -1,0 +1,290 @@
+/* ================= LAYOUT ================= */
+
+.row {
+  gap: 60px;
+}
+
+.stats-section + .stats-section {
+  margin-top: 30px;
+}
+
+.stats-title {
+  font-weight: 600;
+  padding-left: 30px;
+  margin-bottom: 15px;
+  color: #0f172a;
+}
+
+/* ================= BASE CARD (CLEAN WHITE STYLE) ================= */
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  padding: 10px 12px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  transition: all 0.2s ease;
+}
+
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ================= TEXT ================= */
+
+.stat-card h6 {
+  font-size: 12px;
+  /* font-weight: 500; */
+  color: #64748b;
+  margin: 0;
+}
+
+.stat-card h3 {
+  font-size: 22px;
+  /* font-weight: 700; */
+  color: #0f172a;
+  margin-top: 2px;
+  margin-bottom: 2px;
+
+}
+
+/* ================= ACTIVITY SECTION ================= */
+
+.activity-section {
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+/* CARD WRAPPER (same style as stat cards) */
+.table-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  padding: 16px;
+  overflow-x: auto;
+}
+
+/* TABLE */
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* HEADER */
+.activity-table thead {
+  background: #f8fafc;
+}
+
+.activity-table th {
+  text-align: left;
+  padding: 12px;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* BODY */
+.activity-table td {
+  padding: 12px;
+  border-top: 1px solid #f1f5f9;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+/* ROW HOVER */
+.activity-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* STATUS BADGE (clean, not colorful) */
+.status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #334155;
+}
+/* .hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: 18px;
+  color: #e2e8f0;
+} */
+
+.stat-top {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.activity-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 0;
+}
+
+.activity-item {
+  padding: 12px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+}
+
+.activity-item:hover {
+  background: #f9fafb;
+}
+
+.activity-left {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.activity-text {
+  margin: 0;
+  font-size: 14px;
+  color: #111827;
+}
+
+.activity-date {
+  font-size: 12px;
+  color: #6b7280;
+}
+.section-title {
+  margin-bottom: 10px;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+/* ================= RESPONSIVE FIXES ================= */
+
+/* 🔹 Prevent horizontal overflow on small screens */
+.container {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* ================= TABLET & SMALL LAPTOP ================= */
+@media (max-width: 992px) {
+
+  .row {
+    gap: 20px; /* reduce huge gap on medium screens */
+  }
+
+  .stats-title {
+    padding-left: 10px;
+  }
+
+  .activity-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters,
+  .actions {
+    width: 100%;
+  }
+
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  /* stats cards spacing fix */
+  .row {
+    gap: 15px;
+  }
+
+  .stats-title {
+    text-align: center;
+    padding-left: 0;
+    font-size: 18px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-card h3 {
+    font-size: 18px;
+  }
+
+  .stat-card h6 {
+    font-size: 11px;
+  }
+
+  /* activity box */
+  .activity-box {
+    padding: 5px 0;
+  }
+
+  .activity-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .activity-date {
+    margin-top: 4px;
+  }
+
+  /* section title */
+  .section-title {
+    text-align: center;
+  }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  .stats-section {
+    padding: 0 5px;
+  }
+
+  .stat-card h3 {
+    font-size: 16px;
+  }
+
+  .stat-card {
+    border-radius: 8px;
+  }
+
+  .activity-text {
+    font-size: 13px;
+  }
+
+  .activity-date {
+    font-size: 11px;
+  }
+
+}

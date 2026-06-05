@@ -1,0 +1,31 @@
+/* FULL PAGE BACKGROUND ONLY */
+.signup-page {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* background: url('/assets/book2.jpg') center/cover no-repeat; */
+
+  position: relative;
+}
+
+/* DARK OVERLAY (optional but recommended for readability) */
+.login-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* KEEP CARD ABOVE OVERLAY */
+.login-page .card {
+  position: relative;
+  z-index: 1;
+}

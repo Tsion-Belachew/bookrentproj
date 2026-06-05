@@ -1,0 +1,100 @@
+<h2 class="mb-3 text-center text-md-start">
+  📚 My Borrows
+</h2>
+
+<!-- 🔍 SEARCH -->
+<input type="text"
+       [(ngModel)]="searchText"
+       placeholder="🔍 Search..."
+       class="form-control mb-3 w-100" />
+
+<!-- 📋 TABLE -->
+<div class="table-responsive">
+
+  <table class="table table-bordered table-hover align-middle text-nowrap">
+
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Book</th>
+        <th>Request Status</th>
+        <th>Borrow Status</th>
+        <th>Borrow Date</th>
+        <th>Due Date</th>
+        <th>Return Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let b of filteredBorrows()">
+
+        <td>{{ b.id }}</td>
+
+        <td>{{ b.book?.title }}</td>
+
+        <!-- 🟡 REQUEST STATUS -->
+        <td>
+          <span class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': b.requestStatus === 'PENDING',
+                  'bg-success': b.requestStatus === 'APPROVED',
+                  'bg-danger': b.requestStatus === 'REJECTED'
+                }">
+            {{ b.requestStatus }}
+          </span>
+        </td>
+
+        <!-- 🔵 BORROW STATUS -->
+        <td>
+          <span class="badge"
+                [ngClass]="{
+                  'bg-primary': b.borrowStatus === 'BORROWED',
+                  'bg-secondary': b.borrowStatus === 'RETURNED'
+                }">
+            {{ b.borrowStatus }}
+          </span>
+        </td>
+
+        <!-- 📅 Borrow Date -->
+        <td>
+          {{ b.borrowDate ? (b.borrowDate | date:'mediumDate') : '-' }}
+        </td>
+
+        <!-- ⏳ Due Date -->
+        <td>
+          {{ b.dueDate ? (b.dueDate | date:'mediumDate') : '-' }}
+        </td>
+
+        <!-- 📅 Return Date -->
+        <td>
+          {{ b.returnDate ? (b.returnDate | date:'mediumDate') : '-' }}
+        </td>
+
+        <!-- 🎯 ACTIONS -->
+        <td>
+          <div class="d-flex flex-wrap gap-1">
+
+            <!-- ❌ CANCEL -->
+            <button *ngIf="b.requestStatus === 'PENDING'"
+                    (click)="cancelRequest(b.id)"
+                    class="btn btn-danger btn-sm">
+              Cancel
+            </button>
+
+            <!-- 🔁 RETURN -->
+            <button *ngIf="b.borrowStatus === 'BORROWED'"
+                    (click)="returnBook(b.id)"
+                    class="btn btn-success btn-sm">
+              Return
+            </button>
+
+          </div>
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>

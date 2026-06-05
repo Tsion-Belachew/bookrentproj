@@ -1,0 +1,70 @@
+<div class="container py-3">
+
+  <h2 class="mb-3 text-center text-md-start">
+    Borrow Report
+  </h2>
+
+  <!-- ACTION BUTTONS -->
+  <div class="mb-3 d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+
+    <button class="btn btn-danger btn-sm btn-md"
+            (click)="downloadPDF()">
+      Download PDF
+    </button>
+
+    <button class="btn btn-success btn-sm btn-md"
+            (click)="downloadWord()">
+      Download Word
+    </button>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-responsive">
+
+    <table id="reportTable"
+           class="table table-bordered table-striped align-middle text-nowrap">
+
+      <thead class="table-dark">
+        <tr>
+          <th>User</th>
+          <th>Book</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <!-- LOADING STATE -->
+        <tr *ngIf="borrowReports.length === 0">
+          <td colspan="4" class="text-center py-3">
+            No reports found or loading...
+          </td>
+        </tr>
+
+        <!-- DATA ROWS -->
+        <tr *ngFor="let r of borrowReports">
+
+          <td>{{ r.user }}</td>
+          <td>{{ r.book }}</td>
+          <td>{{ r.date }}</td>
+
+          <td>
+            <span [ngClass]="{
+              'text-success': r.status === 'Returned',
+              'text-warning': r.status === 'Borrowed'
+            }">
+              {{ r.status }}
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
