@@ -1,0 +1,67 @@
+<div class="container mt-3 px-3">
+
+  <h2 class="mb-4 text-center text-md-start" style="font-weight: 700; color: #1a1a2e; font-size: 2rem;">
+  <!-- <i class="bi bi-speedometer2" style="color: #4f46e5; margin-right: 12px;"></i>    -->      <!-- Option 1 overview clock like icon -->
+
+  <!-- <i class="bi bi-grid-3x3-gap-fill" style="color: #14b8a6; margin-right: 12px;"></i> -->  <!-- Option 2: overview bloket like icon -->
+
+  <!-- <i class="bi bi-eye-fill" style="color: #8b5cf6; margin-right: 12px;"></i> -->   <!-- Option 3: Eye/View icon -->
+
+
+     <i class="bi bi-house-door-fill" style="color: #06b6d4; margin-right: 12px;"></i> 
+
+
+  Overview
+</h2>
+ <!-- enhanced card design matching your style (colored top border, icons, badges, hover effects) -->
+  <!-- ================= DASHBOARD CARDS ================= -->
+  <div class="row g-4">
+
+    <!-- TOTAL BORROWS CARD -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100 accent-dark-blue">
+        <div class="stat-top">
+          <i class="bi bi-book-fill"></i>
+          <span class="stat-badge">Total</span>
+        </div>
+        <div class="stat-body">
+          <h6>Total Borrows</h6>
+          <h3>{{ totalBorrows }}</h3>
+          <p class="stat-sub">All time activity</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENDING BORROWS CARD -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100 accent-orange">
+        <div class="stat-top">
+          <i class="bi bi-clock-history"></i>
+          <span class="stat-badge">Pending</span>
+        </div>
+        <div class="stat-body">
+          <h6>Pending Borrows</h6>
+          <h3>{{ pendingBorrows }}</h3>
+          <p class="stat-sub">Awaiting approval</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURNED BORROWS CARD -->
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100 accent-teal">
+        <div class="stat-top">
+          <i class="bi bi-check-circle-fill"></i>
+          <span class="stat-badge">Returned</span>
+        </div>
+        <div class="stat-body">
+          <h6>Returned Books</h6>
+          <h3>{{ returnedBorrows }}</h3>
+          <p class="stat-sub">Successfully returned</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

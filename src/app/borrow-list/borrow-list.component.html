@@ -1,0 +1,222 @@
+ 
+<!--  
+<div class="mb-3">
+  <input
+    type="text"
+    class="form-control w-100"
+    placeholder="🔍 Search by user, book, or status..."
+    [(ngModel)]="searchText"
+  />
+</div>
+<div *ngIf="overdueExists" class="alert alert-danger">
+  ⚠ You have overdue books.
+</div>
+
+<div class="table-responsive">
+<table class="table table-striped table-hover" border="1" width="100%">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>User</th>
+      <th>Book Title</th>
+      <th>Borrow Date</th>
+      <th>Return Date</th>
+      <th>Request Status</th>
+      <th>Borrow Status</th>
+      <th>Due Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let b of filteredBorrows()"
+        [ngClass]="{
+          'table-danger': isOverdue(b),
+          'table-success': b.returnDate,
+          'table-warning': b.requestStatus === 'PENDING'
+        }">
+
+      <td>{{ b.id }}</td>
+
+<td>{{ b.user?.userName || b.user?.email }}</td>
+
+      <td>{{ b.book?.title }}</td>
+
+      <td>{{ b.borrowDate ? (b.borrowDate | date:'mediumDate') : '-' }}</td>
+
+      <td>{{ b.returnDate ? (b.returnDate | date:'mediumDate') : '-' }}</td>
+
+       <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-warning text-dark': b.requestStatus === 'PENDING',
+            'bg-success': b.requestStatus === 'APPROVED',
+            'bg-danger': b.requestStatus === 'REJECTED'
+          }">
+          {{ b.requestStatus }}
+        </span>
+      </td>
+
+       <td>
+        <span class="badge"
+          [ngClass]="{
+            'bg-primary': b.borrowStatus === 'BORROWED',
+            'bg-success': b.borrowStatus === 'RETURNED'
+          }">
+          {{ b.borrowStatus }}
+        </span>
+      </td>
+
+       <td>
+        <span
+          [ngClass]="{
+            'text-danger fw-bold': isOverdue(b),
+            'text-dark': isNotOverdue(b)
+          }">
+
+          {{ b.dueDate ? (b.dueDate | date:'mediumDate') : '-' }}
+
+        </span>
+      </td>
+
+       <td>
+          <div class="d-flex flex-wrap gap-1 align-items-center">
+
+        <button *ngIf="authority === 'ADMIN' && b.requestStatus === 'PENDING'"
+                class="btn btn-success btn-sm "
+                (click)="approve(b.id)">
+          Approve
+        </button>
+
+        <button *ngIf="authority === 'ADMIN' && b.requestStatus === 'PENDING'"
+                class="btn btn-danger btn-sm "
+                (click)="reject(b.id)">
+          Reject
+        </button>
+
+   
+  </div>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>
+</div> -->
+
+ <h2 class="mb-3 text-center text-md-start">
+  📖 Borrow List
+</h2>
+
+<!-- 🔍 SEARCH -->
+<div class="mb-3">
+  <input
+    type="text"
+    class="form-control w-100"
+    placeholder="🔍 Search by user, book, or status..."
+    [(ngModel)]="searchText"
+  />
+</div>
+
+<div *ngIf="overdueExists" class="alert alert-danger">
+  ⚠ You have overdue books.
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover" border="1" width="100%">
+  <thead style="background-color: #cfe2ff !important;">
+  <tr>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">ID</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">User</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Book Title</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Borrow Date</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Return Date</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Request Status</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Borrow Status</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Due Date</th>
+    <th style="padding: 12px; background-color: #cfe2ff; color: #084298;">Actions</th>
+  </tr>
+</thead>
+
+    <tbody>
+      <tr *ngFor="let b of filteredBorrows()">
+        <td>{{ b.id }}</td>
+        <td>{{ b.user?.userName || b.user?.email }}</td>
+        <td>{{ b.book?.title }}</td>
+        <td>{{ b.borrowDate ? (b.borrowDate | date:'mediumDate') : '-' }}</td>
+        <td>{{ b.returnDate ? (b.returnDate | date:'mediumDate') : '-' }}</td>
+
+        <!-- Request Status -->
+        <td>
+          <span class="badge"
+            [ngClass]="{
+              'bg-warning text-dark': b.requestStatus === 'PENDING',
+              'bg-success': b.requestStatus === 'APPROVED',
+              'bg-danger': b.requestStatus === 'REJECTED'
+            }">
+            {{ b.requestStatus }}
+          </span>
+        </td>
+
+        <!-- Borrow Status -->
+        <td>
+          <span class="badge"
+            [ngClass]="{
+              'bg-primary': b.borrowStatus === 'BORROWED',
+              'bg-success': b.borrowStatus === 'RETURNED'
+            }">
+            {{ b.borrowStatus }}
+          </span>
+        </td>
+
+        <!-- Due Date -->
+        <td>
+          <span [ngClass]="{'text-danger fw-bold': isOverdue(b)}">
+            {{ b.dueDate ? (b.dueDate | date:'mediumDate') : '-' }}
+            <span *ngIf="isOverdue(b)" class="ms-1">⚠️</span>
+          </span>
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <div class="d-flex flex-wrap gap-1 align-items-center">
+            <!-- Approve button (Admin only, PENDING requests) -->
+            <button
+                    class="btn btn-success btn-sm"
+                    title="Approve this borrow request"
+                    (click)="approve(b.id)">
+              Approve
+            </button>
+
+            <!-- Reject button (Admin only, PENDING requests) -->
+            <button  
+                    class="btn btn-danger btn-sm"
+                    title="Reject this borrow request"
+                    (click)="reject(b.id)">
+              Reject
+            </button>
+
+            <!-- Return button (Shows when book is BORROWED and not already returned) -->
+            <!-- <button *ngIf="b.borrowStatus === 'BORROWED' && !b.returnDate"
+                    class="btn btn-info btn-sm"
+                    title="Return this book"
+                    (click)="returnBook(b.id)">
+              Return
+            </button> -->
+
+            <!-- Delete button (Admin only) -->
+            <button *ngIf="authority === 'ADMIN'"
+                    class="btn btn-secondary btn-sm"
+                    title="Delete this borrow record"
+                    (click)="deleteBorrow(b.id)">
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,23 @@
+{
+  "HOME": {
+    "TITLE": "እንኳን ደህና መጡ",
+    "DESCRIPTION": "ይህ ዋና ገጽ ነው"
+  },
+  "NAV": {
+    "HOME": "መነሻ",
+    "ABOUT": "ስለ እኛ",
+    "CONTACT": "ያግኙን"
+  },
+
+ "LOGIN": {
+    "TITLE": "መጽሐፍ ኪራይ ስርዓት",
+    "EMAIL": "ኢሜይል",
+    "EMAIL_PLACEHOLDER": "ኢሜይል ያስገቡ",
+    "PASSWORD": "የይለፍ ቃል",
+    "PASSWORD_PLACEHOLDER": "የይለፍ ቃል ያስገቡ",
+    "BUTTON": "ግባ",
+    "FORGOT_PASSWORD": "የይለፍ ቃል ረሳሁ",
+    "SIGNUP": "ይመዝገቡ"
+  }
+}
+

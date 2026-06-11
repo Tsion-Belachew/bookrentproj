@@ -1,0 +1,35 @@
+<h3 class="text-center text-md-start mb-3">
+  👤 Users List
+</h3>
+
+<div class="table-responsive">
+
+  <table class="table table-bordered table-striped align-middle text-nowrap">
+
+      <thead class="table-primary">
+      <tr>
+        <th>ID</th>
+        <th>userName</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let u of users">
+
+        <td>{{ u.id }}</td>
+        <td>{{ u.userName }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phoneNumber }}</td>
+        <td>{{ u.status }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

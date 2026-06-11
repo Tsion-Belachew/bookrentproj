@@ -1,0 +1,197 @@
+/* .table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  min-width: 900px;
+}
+
+ 
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+ table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+ @media (max-width: 992px) {
+
+  table {
+    min-width: 800px;  
+  }
+
+}
+
+@media (max-width: 768px) {
+
+   table {
+    min-width: 700px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .form-control {
+    font-size: 14px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  td, th {
+    font-size: 13px;
+  }
+
+}
+
+ @media (max-width: 480px) {
+
+  table {
+    min-width: 650px;
+  }
+
+  td, th {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .btn {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+  }
+
+  h2 {
+    font-size: 16px;
+    text-align: center;
+  }
+} */
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  min-width: 900px;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* Header styling only */
+/* Header styling only - add !important */
+/* More specific selector to override Bootstrap */
+.table-responsive .table thead tr {
+  background: linear-gradient(135deg, #89CFF0 0%, #4A90E2 100%);
+  color: rgb(79, 16, 226);
+}
+
+/* Or target th directly */
+.table-responsive .table thead th {
+  background: linear-gradient(135deg, #89CFF0 0%, #4A90E2 100%);
+  color: rgb(79, 16, 226);
+}
+
+
+thead th {
+  padding: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Striped rows (light gray/white alternating) */
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f9f9f9;
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+  background-color: white;
+}
+
+/* Hover effect */
+.table-hover tbody tr:hover {
+  background-color: #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+/* Badge styling */
+.badge {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  table {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  table {
+    min-width: 700px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .form-control {
+    font-size: 14px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+
+  .btn {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+
+  td, th {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  table {
+    min-width: 650px;
+  }
+
+  td, th {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .btn {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  .badge {
+    font-size: 10px;
+  }
+
+  h2 {
+    font-size: 16px;
+    text-align: center;
+  }
+}

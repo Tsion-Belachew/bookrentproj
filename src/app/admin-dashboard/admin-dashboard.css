@@ -1,0 +1,203 @@
+/* ── Base stat card ── */
+.stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px 20px 20px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-top: 4px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.11);
+}
+
+/* ── Accent variants: colored top bar + matching icon + text colors ── */
+.accent-dark-blue {
+  border-top-color: #474bca;
+}
+.accent-dark-blue .stat-top i {
+  color: #0e5fd8;
+}
+.accent-dark-blue h3 {
+  color: #3482f6;
+}
+.accent-dark-blue h6 {
+  color: #2b0e91;
+}
+.accent-dark-blue .stat-sub {
+  color: #2a0c85;
+  opacity: 0.7;
+}
+.accent-dark-blue .stat-badge {
+  background: #e8eff9;
+  color: #202680;
+}
+
+.accent-orange {
+  border-top-color: #f97316;
+}
+.accent-orange .stat-top i {
+  color: #f97316;
+}
+.accent-orange h3 {
+  color: #f97316;
+}
+.accent-orange h6 {
+  color: #f97316;
+}
+.accent-orange .stat-sub {
+  color: #f97316;
+  opacity: 0.7;
+}
+.accent-orange .stat-badge {
+  background: #fff0e6;
+  color: #f97316;
+}
+
+.accent-gray {
+  border-top-color: #f97316;
+}
+.accent-gray .stat-top i {
+  color: #f97316;
+}
+.accent-gray h3 {
+  color: #f97316;
+}
+.accent-gray h6 {
+  color: #6b7280;
+}
+.accent-gray .stat-sub {
+  color: #6b7280;
+  opacity: 0.7;
+}
+.accent-gray .stat-badge {
+  background: #f0f0f0;
+  color: #6b7280;
+}
+
+.accent-teal {
+  border-top-color: #14b8a6;
+}
+.accent-teal .stat-top i {
+  color: #14b8a6;
+}
+.accent-teal h3 {
+  color: #14b8a6;
+}
+.accent-teal h6 {
+  color: #14b8a6;
+}
+.accent-teal .stat-sub {
+  color: #14b8a6;
+  opacity: 0.7;
+}
+.accent-teal .stat-badge {
+  background: #e6f7f5;
+  color: #14b8a6;
+}
+
+/* ── Icon container ── */
+.stat-top {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-top i {
+  font-size: 2rem;
+}
+
+.stat-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f0f0f0;
+  color: #6b7280;
+}
+
+/* ── Text ── */
+.stat-card h6 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.stat-sub {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ── Stats title ── */
+.stats-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.stats-title i {
+  color: #f97316;
+}
+
+.stats-title:after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #ff8c42);
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .stats-title:after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 18px 15px 15px 15px;
+  }
+  
+  .stat-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .stat-top i {
+    font-size: 1.5rem;
+  }
+  
+  .stat-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+  
+  .stat-card h6 {
+    font-size: 11px;
+  }
+  
+  .stat-sub {
+    font-size: 10px;
+  }
+}

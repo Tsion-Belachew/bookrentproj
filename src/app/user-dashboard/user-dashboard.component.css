@@ -1,0 +1,178 @@
+.container {
+  max-width: 1000px;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+.logout-btn {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+}
+
+ /* enhanced card design matching your style (colored top border, icons, badges, hover effects) */
+ 
+/* ── Base stat card ── */
+.stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 20px 20px 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  border-top: 5px solid transparent;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* ── Accent variants ── */
+.accent-dark-blue {
+  border-top-color: #4f46e5;
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+}
+.accent-dark-blue .stat-top i {
+  color: #4f46e5;
+}
+.accent-dark-blue h3 {
+  color: #4f46e5;
+}
+.accent-dark-blue h6 {
+  color: #312e81;
+}
+.accent-dark-blue .stat-sub {
+  color: #4338ca;
+  opacity: 0.7;
+}
+.accent-dark-blue .stat-badge {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  color: #4f46e5;
+}
+
+.accent-orange {
+  border-top-color: #f97316;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+}
+.accent-orange .stat-top i {
+  color: #f97316;
+}
+.accent-orange h3 {
+  color: #f97316;
+}
+.accent-orange h6 {
+  color: #c2410c;
+}
+.accent-orange .stat-sub {
+  color: #ea580c;
+  opacity: 0.7;
+}
+.accent-orange .stat-badge {
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  color: #f97316;
+}
+
+.accent-teal {
+  border-top-color: #14b8a6;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+}
+.accent-teal .stat-top i {
+  color: #14b8a6;
+}
+.accent-teal h3 {
+  color: #14b8a6;
+}
+.accent-teal h6 {
+  color: #0f766e;
+}
+.accent-teal .stat-sub {
+  color: #0d9488;
+  opacity: 0.7;
+}
+.accent-teal .stat-badge {
+  background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+  color: #14b8a6;
+}
+
+/* ── Icon container ── */
+.stat-top {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-top i {
+  font-size: 2.5rem;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-top i {
+  transform: scale(1.1);
+}
+
+.stat-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+}
+
+/* ── Text ── */
+.stat-card h6 {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card h3 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 8px 0;
+  line-height: 1.2;
+}
+
+.stat-sub {
+  font-size: 12px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 18px 16px 16px 16px;
+  }
+  
+  .stat-card h3 {
+    font-size: 1.8rem;
+  }
+  
+  .stat-top i {
+    font-size: 1.8rem;
+  }
+  
+  .stat-badge {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+  
+  .stat-card h6 {
+    font-size: 11px;
+  }
+  
+  .stat-sub {
+    font-size: 10px;
+  }
+}

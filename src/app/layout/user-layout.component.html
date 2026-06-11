@@ -1,0 +1,161 @@
+<div class="layout" style="background: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; height: 100vh; overflow: hidden;">
+
+  <!-- HEADER as Card - FIXED -->
+  <div class="header-card" style="background: white; margin: 0; border-radius: 0 0 12px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow: hidden; flex-shrink: 0;">
+    <app-header></app-header>
+  </div>
+
+  <!-- BODY -->
+  <div class="body" style="display: flex; flex: 1; overflow: hidden;">
+
+    <!-- SIDEBAR as Card - FIXED -->
+    <div class="sidebar-card" [class.closed]="!isSidebarOpen" 
+         style="background: white; border-radius: 0 12px 12px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+                width: 260px; transition: all 0.3s ease; overflow-y: auto; overflow-x: hidden;
+                flex-shrink: 0; height: 100%;">
+      
+      <div class="sidebar-inner" style="padding: 20px 0;">
+        
+        <!-- Sidebar Header -->
+        <div style="padding: 0 20px 10px 20px; border-bottom: 2px solid #f0f0f0; margin-bottom: 15px; min-height: 50px; display: flex; align-items: center;">
+          <h6 style="color: #667eea; font-weight: bold; margin: 0; margin-left: 80px;"> AIB BOOKS</h6>
+                </div>
+        
+        <ul class="nav flex-column" style="padding-left: 0; margin: 0;">
+    
+          <!-- DASHBOARD -->
+          <li class="nav-item mb-2" style="padding: 0 15px;">
+            <a class="nav-link" routerLink="/user/dashboard" 
+               routerLinkActive="active-link"
+               style="color: #495057; border-radius: 10px; transition: all 0.3s; padding: 12px 16px; 
+                      display: flex; align-items: center; gap: 12px; font-weight: 500;">
+              <i class="bi bi-house-door" style="font-size: 1.2rem; color: #667eea;"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+      
+          <!-- BOOKS -->
+          <li class="nav-item mb-2" style="padding: 0 15px;">
+            <a class="nav-link" routerLink="/user/books" 
+               routerLinkActive="active-link"
+               style="color: #495057; border-radius: 10px; transition: all 0.3s; padding: 12px 16px; 
+                      display: flex; align-items: center; gap: 12px; font-weight: 500;">
+              <i class="bi bi-book" style="font-size: 1.2rem; color: #667eea;"></i>
+              <span>Books</span>
+            </a>
+          </li>
+      
+          <!-- MY BORROWS -->
+          <li class="nav-item mb-2" style="padding: 0 15px;">
+            <a class="nav-link" routerLink="/user/my-borrows" 
+               routerLinkActive="active-link"
+               style="color: #495057; border-radius: 10px; transition: all 0.3s; padding: 12px 16px; 
+                      display: flex; align-items: center; gap: 12px; font-weight: 500;">
+              <i class="bi bi-journal-bookmark-fill" style="font-size: 1.2rem; color: #667eea;"></i>
+              <span>My Borrows</span>
+            </a>
+          </li>
+      
+        </ul>
+        
+        <!-- Footer -->
+        <div style="padding: 15px 20px 0 20px; margin-top: 20px; border-top: 2px solid #f0f0f0;">
+          <div class="small text-muted" style="color: #adb5bd !important;">
+            <i class="bi bi-person-badge"></i> Logged in as User
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+
+    <!-- MAIN - SCROLLABLE -->
+    <div class="main" style="flex: 1; display: flex; flex-direction: column; overflow-y: auto;">
+
+      <!-- TOPBAR as Card -->
+      <div class="topbar-card d-flex justify-content-between align-items-center p-3" 
+           style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 15px 15px 0 15px;">
+
+        <!-- LEFT -->
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm" (click)="toggleSidebar()" 
+                  style="border-radius: 8px; border: 1px solid #e0e0e0;">
+            ☰
+          </button>
+          <img src="assets/logo2.png" alt="Logo" style="height: 35px; width: auto;">
+          <div style="border-left: 2px solid #e0e0e0; height: 30px;"></div>
+          <h5 class="m-0" style="color: #333; font-weight: 600;">👤 User Dashboard</h5>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="d-flex align-items-center gap-3">
+
+          <!-- NOTIFICATIONS -->
+          <div class="dropdown">
+            <button class="btn btn-light position-relative" type="button" data-bs-toggle="dropdown" 
+                    style="border-radius: 10px; background: #f8f9fa; border: 1px solid #e0e0e0;">
+              <i class="bi bi-bell fs-5"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ notifications?.length || 0 }}
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li *ngIf="!notifications || notifications.length === 0">
+                <span class="dropdown-item text-muted">No notifications</span>
+              </li>
+              <li *ngFor="let n of notifications">
+                <span class="dropdown-item">
+                  {{ n.message }}
+                  <br>
+                  <small class="text-muted">{{ n.createdAt | date:'short' }}</small>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown"
+                    style="border-radius: 10px; background: #f8f9fa; border: 1px solid #e0e0e0;">
+              <img [src]="profileImage" class="profile-img" alt="profile" 
+                   style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" />
+              <!-- <span style="font-weight: 500;">{{ username }}</span> -->
+            </button>
+<ul class="dropdown-menu dropdown-menu-end" style="padding: 4px 0; min-width: 180px;">
+              <!-- Wallet Balance Section -->
+<li>
+  <div class="dropdown-item wallet-balance" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 4px 8px; border-radius: 8px; padding: 6px 10px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <i class="bi bi-wallet2" style="color: white; font-size: 1rem;"></i>
+      <div style="flex: 1;">
+        <small style="color: rgba(255,255,255,0.8); display: block; font-size: 0.7rem;">Wallet</small>
+        <strong style="color: white; font-size: 0.9rem;">{{ walletBalance }} ETB</strong>
+      </div>
+<i class="bi bi-plus-circle" style="color: white; cursor: pointer; font-size: 0.8rem;" (click)="addMoney()"></i>    </div>
+  </div>
+</li>
+              <li><a class="dropdown-item" routerLink="/user/profile">👤 View Profile</a></li>
+              <li><a class="dropdown-item" routerLink="/user/settings">⚙️ Settings</a></li>
+              <li><label class="dropdown-item" style="cursor:pointer;">📷 Change Photo<input type="file" hidden (change)="onImageChange($event)"></label></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger" (click)="logout()">🚪 Logout</button></li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- CONTENT as Card -->
+      <div class="content-card" style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 15px;">
+        <div class="content-inner" style="padding: 24px;">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+      
+
+    </div>
+
+  </div>
+
+</div>

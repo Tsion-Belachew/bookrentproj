@@ -1,0 +1,26 @@
+/* GLOBAL RESET */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* 🎨 ADD YOUR COLORS HERE */
+:root {
+
+  --blue-main: #6C8EA4;
+  --blue-light: #AFC3D2;
+  --blue-soft: #DCE6ED;
+
+  --bg-left: #8FAFC3;
+  --bg-right: #E6EEF5;
+
+  --accent: #F4A261;
+
+  --text-dark: #2F3E46;
+  --text-light: #6C8EA4;
+
+}

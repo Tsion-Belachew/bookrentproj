@@ -1,0 +1,45 @@
+/* ================= CONTAINER ================= */
+
+.container {
+  max-width: 100%;
+}
+
+/* ================= HEADER ================= */
+
+h2 {
+  font-weight: 600;
+  font-size: 24px;
+}
+
+/* ================= BUTTON AREA ================= */
+
+button {
+  white-space: nowrap;
+}
+
+/* make buttons nicer on mobile */
+@media (max-width: 576px) {
+  button {
+    width: 100%;
+  }
+}
+
+/* ================= TABLE ================= */
+
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* prevent ugly wrapping on large screens */
+table {
+  min-width: 600px;
+}
+
+/* improve readability */
+th, td {
+  vertical-align: middle !important;
+  font-size: 14px;
+}
+
+/* ================= MOBILE IMPROVEMENTS ================= */

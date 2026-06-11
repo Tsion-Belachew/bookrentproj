@@ -1,0 +1,148 @@
+.container {
+  padding: 20px;
+}
+
+.form-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-box input {
+  padding: 8px;
+}
+
+.form-box button {
+  grid-column: span 3;
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* .table th, .table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+} */
+
+/* .table th {
+  background: #7c1b1b;
+} */
+
+/* ================= RESPONSIVE FIXES ================= */
+
+/* Prevent horizontal scroll on mobile */
+.container {
+  padding: 20px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ================= TABLE FIX ================= */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* better readability on mobile scroll */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ================= FORM GRID ================= */
+.form-box {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-box input {
+  padding: 8px;
+}
+
+.form-box button {
+  grid-column: span 3;
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= TABLE STYLE ================= */
+/* .table th,
+.table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+} */
+
+/* .table th {
+  background: #7c1b1b;
+  color: white;
+} */
+
+/* ================= TABLET ================= */
+@media (max-width: 992px) {
+
+  .form-box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-box button {
+    grid-column: span 2;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 10px;
+  }
+
+  /* form becomes single column */
+  .form-box {
+    grid-template-columns: 1fr;
+  }
+
+  .form-box button {
+    grid-column: span 1;
+  }
+
+  /* improve table usability */
+  /* .table th, */
+  .table td {
+    font-size: 13px;
+    padding: 6px;
+  }
+
+  h3 {
+    text-align: center;
+    font-size: 18px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  /* .table th,
+  .table td {
+    font-size: 12px;
+    padding: 5px;
+  } */
+
+  .container {
+    padding: 8px;
+  }
+}

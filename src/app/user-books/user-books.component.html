@@ -1,0 +1,115 @@
+<h2 class="text-center text-md-start mb-3">
+  📚 Available Books
+</h2>
+
+<!-- TABLE -->
+<div class="table-responsive">
+
+  <table class="table table-bordered table-striped align-middle text-nowrap">
+
+  <thead class="table-primary">
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Year</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- BOOK LIST -->
+      <tr *ngFor="let book of books">
+
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.yearPublished }}</td>
+        <td>{{ book.quantity }}</td>
+        <td>{{ book.price }}</td>
+
+        <td>
+          <div class="d-flex flex-wrap gap-1">
+
+            <button
+              class="btn btn-success btn-sm"
+              [disabled]="book.quantity === 0"
+              (click)="openPaymentModal(book)">
+              Borrow
+            </button>
+
+          </div>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal fade show"
+     *ngIf="showPaymentModal"
+     tabindex="-1"
+     style="display:block;">
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div class="modal-header">
+        <h5 class="modal-title">Payment Confirmation</h5>
+
+        <button type="button"
+                class="btn-close"
+                (click)="closePaymentModal()">
+        </button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <p><strong>Book:</strong> {{ selectedBook?.title }}</p>
+        <p><strong>Price:</strong> {{ selectedBook?.price }} ETB</p>
+
+        <div class="mb-3">
+          <label class="form-label">Payment Method</label>
+
+          <select class="form-control w-100"
+                  [(ngModel)]="paymentMethod">
+
+            <option value="WALLET">WALLET</option>
+            <option value="CARD">CARD</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer flex-wrap gap-2">
+
+        <button class="btn btn-secondary w-100 w-md-auto"
+                (click)="closePaymentModal()">
+          Cancel
+        </button>
+
+        <button class="btn btn-primary w-100 w-md-auto"
+                (click)="confirmPaymentAndBorrow()">
+          Pay & Borrow
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
