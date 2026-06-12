@@ -19,7 +19,7 @@ export class BooksComponent implements OnInit {
   paymentMethod: string = 'wallet';
 
   book = {
-    id: null
+    id: null,
     title: '',
     author: '',
     quantity: 0,
