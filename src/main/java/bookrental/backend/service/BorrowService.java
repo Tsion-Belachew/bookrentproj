@@ -1,5 +1,6 @@
 package bookrental.backend.service;
 
+import bookrental.backend.controller.BorrowReportDTO;
 import bookrental.backend.dto.BorrowStatsDTO;
 import bookrental.backend.entity.Book;
 import bookrental.backend.entity.Borrow;
@@ -11,8 +12,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class BorrowService {
@@ -214,6 +217,34 @@ public Borrow approveBorrow(Integer borrowId, String method) {
         return borrowRepo.findAll();
     }
 
+
+       // NEW METHOD: Get borrow reports with filters
+    public List<BorrowReportDTO> getBorrowReports(LocalDate from, LocalDate to, String status) {
+        List<Borrow> borrows;
+        
+        if (from != null && to != null && status != null && !status.isEmpty()) {
+            borrows = borrowRepo.findByBorrowDateBetweenAndStatus(from, to, status);
+        } else if (from != null && to != null) {
+            borrows = borrowRepo.findByBorrowDateBetween(from, to);
+        } else if (status != null && !status.isEmpty()) {
+            borrows = borrowRepo.findByStatus(status);
+        } else {
+            borrows = borrowRepo.findAll();
+        }
+        
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        
+        return borrows.stream()
+                .map(borrow -> {
+                    String userName = borrow.getUser() != null ? borrow.getUser().getUserName() : "Unknown";
+                    String bookTitle = borrow.getBook() != null ? borrow.getBook().getTitle() : "Unknown";
+                    String borrowDate = borrow.getBorrowDate() != null ? borrow.getBorrowDate().format(formatter) : "N/A";
+                    String borrowStatus = borrow.getStatus() != null ? borrow.getStatus() : "Pending";
+                    
+                    return new BorrowReportDTO(userName, bookTitle, borrowDate, borrowStatus);
+                })
+                .collect(Collectors.toList());
+    }
     // =====================================================
     // USER: GET MY BORROWS
     // =====================================================
@@ -314,7 +345,8 @@ public Borrow payAndBorrow(Long bookId, String email) {
     }
 
     // deduct user wallet
-    user.setWalletBalance(user.getWalletBalance() - price);
+    user.setWalletBalance(
+        user.getWalletBalance() - price);
 
     // credit admin wallet
     Optional<User> adminOptional = userRepo.findFirstByAuthority("ADMIN");

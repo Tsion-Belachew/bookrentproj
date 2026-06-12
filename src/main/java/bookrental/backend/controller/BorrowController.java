@@ -3,11 +3,15 @@ package bookrental.backend.controller;
 import bookrental.backend.dto.BorrowStatsDTO;
 import bookrental.backend.entity.Borrow;
 import bookrental.backend.service.BorrowService;
+
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
+
+import java.time.LocalDate;
 import java.util.List;
 
 // BORROW API
@@ -25,16 +29,27 @@ public class BorrowController {
 
     // ================= ADMIN: APPROVE =================
     @PutMapping("/approve/{id}") //  FIXED
-@PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<Borrow> approveBorrow(
+     public ResponseEntity<Borrow> approveBorrow(
             @PathVariable Integer id,
             @RequestParam String method
     ) {
+        System.out.println("the borrow approvalllllllll"+id);
         return ResponseEntity.ok(
                 borrowService.approveBorrow(id, method)
         );
     }
 
+
+     @GetMapping("/reports")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<List<BorrowReportDTO>> getBorrowReports(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(required = false) String status
+    ) {
+        return ResponseEntity.ok(borrowService.getBorrowReports(from, to, status));
+    }
+    
     // ================= ADMIN: GET ALL BORROWS =================
     @GetMapping
     @PreAuthorize("hasAuthority('ADMIN')")

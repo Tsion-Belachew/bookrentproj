@@ -17,41 +17,62 @@ import org.springframework.http.ResponseEntity;
 import java.util.Map;
 import org.springframework.security.core.Authentication;
 
+
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")  
+// @CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")  
 public class AuthController {
 
     private final UserService userService;
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, JwtService jwtService, UserRepository userRepository) {
         this.userService = userService;
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
     }
 
     // ================= LOGIN =================
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+ @PostMapping("/login")
+public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
-        System.out.println("LOGIN CONTROLLER HIT");
-        System.out.println("EMAIL: " + request.getEmail());
+    System.out.println("LOGIN CONTROLLER HIT");
+    System.out.println("EMAIL: " + request.getEmail());
 
-        LoginResponse response = userService.login(
-                request.getEmail(),
-                request.getPassword());
+    // 1. FIND USER
+    User user = userService.findByEmail(request.getEmail())
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
-        // CREATE HTTP ONLY COOKIE
-        ResponseCookie cookie = ResponseCookie.from("token", response.getToken())
-                .httpOnly(true)
-                .secure(false) // set true in production (HTTPS)
-                .path("/")
-                .maxAge(24 * 60 * 60)
-                .sameSite("Lax")
-                .build();
+    // 2. VERIFY PASSWORD (KEEP YOUR EXISTING LOGIC INSIDE SERVICE)
+    LoginResponse response = userService.login(
+            request.getEmail(),
+            request.getPassword()
+    );
 
-        return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                .body(response);
-    }
+    // 3. 🔥 INCREMENT TOKEN VERSION (FOR SINGLE SESSION)
+    user.setTokenVersion(
+            user.getTokenVersion() == null ? 1 : user.getTokenVersion() + 1
+    );
+
+    userRepository.save(user);
+
+    // 4. GENERATE NEW TOKEN USING UPDATED USER
+    String token = jwtService.generateToken(user);
+
+    // 5. CREATE COOKIE
+    ResponseCookie cookie = ResponseCookie.from("token", token)
+            .httpOnly(true)
+            .secure(false) // true in production
+            .path("/")
+            .maxAge(24 * 60 * 60)
+            .sameSite("Lax")
+            .build();
+
+    return ResponseEntity.ok()
+            .header(HttpHeaders.SET_COOKIE, cookie.toString())
+            .body(response);
+}
 
     // ================= SIGNUP =================
     @PostMapping("/signup")

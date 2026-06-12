@@ -29,13 +29,13 @@ public class Borrow {
     // BORROWED, RETURNED
 
     @Column(name = "payment_method")
-private String paymentMethod; // WALLET / CARD
+    private String paymentMethod; // WALLET / CARD
 
     // ================= RELATIONS =================
     @ManyToOne(fetch = FetchType.EAGER)
-@JoinColumn(name = "user_id")
-@JsonIgnoreProperties({"borrows", "password"})
-private User user;
+    @JoinColumn(name = "user_id")
+    @JsonIgnoreProperties({"borrows", "password"})
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "book_id")
@@ -58,7 +58,6 @@ private User user;
         this.borrowDate = borrowDate;
     }
 
-    // ✅ GETTER & SETTER FOR dueDate
     public LocalDate getDueDate() {
         return dueDate;
     }
@@ -108,10 +107,23 @@ private User user;
     }
 
     public String getPaymentMethod() {
-    return paymentMethod;
-}
+        return paymentMethod;
+    }
 
-public void setPaymentMethod(String paymentMethod) {
-    this.paymentMethod = paymentMethod;
-}
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    // ================= NEW STATUS METHOD FOR REPORTING =================
+    // This returns the requestStatus (PENDING, APPROVED, REJECTED)
+    // You can change this to return borrowStatus if needed for book flow
+    @Transient
+    public String getStatus() {
+        return this.requestStatus;
+    }
+    
+    // Optional: If you want to set status
+    public void setStatus(String status) {
+        this.requestStatus = status;
+    }
 }

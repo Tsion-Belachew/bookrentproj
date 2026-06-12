@@ -31,8 +31,9 @@ public class User {
     private String password;
 
     // ================= SESSION =================
-    @Column(name = "session_id")
-    private String sessionId;
+  
+    @Column(name = "token_version")
+private Integer tokenVersion = 0;
 
     // ================= WALLET =================
     @Column(name = "wallet_balance")
@@ -78,9 +79,6 @@ public class User {
         return password;
     }
 
-    public String getSessionId() {
-        return sessionId;
-    }
 
     public Double getWalletBalance() {
         return walletBalance;
@@ -124,8 +122,8 @@ public class User {
         this.password = password;
     }
 
-    public void setSessionId(String sessionId) {
-        this.sessionId = sessionId;
+    public void setTokenVersion(Integer tokenVersion) {
+        this.tokenVersion = tokenVersion;
     }
 
     public void setWalletBalance(Double walletBalance) {
@@ -151,6 +149,11 @@ public class User {
     public void setBorrows(List<Borrow> borrows) {
         this.borrows = borrows;
     }
+
+    public Integer getTokenVersion() {
+    return tokenVersion;
+}
+
 
     // ================= CLEANUP =================
     @PrePersist

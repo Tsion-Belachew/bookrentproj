@@ -55,7 +55,8 @@ public class UserService {
     public User signup(User user) {
 
         // 1. CHECK DUPLICATE EMAIL
-        if (userRepository.findByEmail(user.getEmail()) != null) {
+        Optional<User> existingUser = userRepository.findByEmail(user.getEmail());
+        if (existingUser.isPresent()) {
             throw new RuntimeException("Email already exists");
         }
 
@@ -86,43 +87,25 @@ public class UserService {
     // =========================
     // LOGIN
     // =========================
-  public LoginResponse login(String email, String password) {
+ public LoginResponse login(String email, String password) {
 
-    Optional<User> userOptional = userRepository.findByEmail(email);
-
-    User user = userOptional.orElse(null);
-
-    System.out.println("========== LOGIN DEBUG ==========");
-    System.out.println("EMAIL ENTERED: " + email);
-    System.out.println("USER FOUND: " + (user != null));
-
-    if (user != null) {
-        System.out.println("DB EMAIL: " + user.getEmail());
-        System.out.println("DB PASSWORD: " + user.getPassword());
-        System.out.println("PASSWORD MATCH: " +
-                passwordEncoder.matches(password, user.getPassword()));
-    }
-
-    System.out.println("================================");
-
-    if (user == null) {
-        throw new RuntimeException("User not found");
-    }
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
     if (!passwordEncoder.matches(password, user.getPassword())) {
         throw new RuntimeException("Invalid password");
     }
 
-    String sessionId = UUID.randomUUID().toString();
+    // 🔥 IMPORTANT: INCREMENT tokenVersion HERE
+    if (user.getTokenVersion() == null) {
+        user.setTokenVersion(0);
+    }
 
-    user.setSessionId(sessionId);
+    user.setTokenVersion(user.getTokenVersion() + 1);
     userRepository.save(user);
 
-    String token = jwtService.generateToken(
-            user.getEmail(),
-            user.getAuthority(),
-            sessionId
-    );
+    // 🔥 GENERATE NEW TOKEN
+    String token = jwtService.generateToken(user);
 
     return new LoginResponse(
             token,
@@ -214,5 +197,9 @@ public void resetPassword(
     user.setResetOtpExpiry(null);
 
     userRepository.save(user);
+}
+
+public Optional<User> findByEmail(String email) {
+    return userRepository.findByEmail(email);
 }
 }
