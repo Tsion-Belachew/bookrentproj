@@ -20,27 +20,43 @@ public class JwtService {
 
     private final Key key = Keys.hmacShaKeyFor(SECRET.getBytes());
 
-    //  FIXED METHOD (MATCHES YOUR CONTROLLER)
-public String generateToken(User user) {
+    // ✅ EXISTING METHOD - Keep this for backwards compatibility
+    public String generateToken(User user) {
+        System.out.println("VIDEOS JWT SERVICE");
 
-    System.out.println("VIDEOS JWT SERVICE");
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("Authority", user.getAuthority().toUpperCase());
+        claims.put("tokenVersion", user.getTokenVersion());
+        claims.put("jti", UUID.randomUUID().toString());
 
-    Map<String, Object> claims = new HashMap<>();
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(user.getEmail())
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60)) // 1 hour
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+                .compact();
+    }
 
-    claims.put("Authority", user.getAuthority().toUpperCase());
-    claims.put("tokenVersion", user.getTokenVersion());
-    claims.put("jti", UUID.randomUUID().toString());
+    // ✅ NEW METHOD - Use this for login with specific token version
+    public String generateToken(String email, String authority, Integer tokenVersion) {
+        System.out.println("🆕 Generating token with version: " + tokenVersion + " for: " + email);
 
-    return Jwts.builder()
-            .setClaims(claims)
-            .setSubject(user.getEmail())
-            .setIssuedAt(new Date())
-            .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
-            .signWith(getSigningKey(), SignatureAlgorithm.HS256)
-            .compact();
-}
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("Authority", authority.toUpperCase());
+        claims.put("tokenVersion", tokenVersion);  // ✅ CRITICAL
+        claims.put("jti", UUID.randomUUID().toString());
 
-    // USED BY FILTER
+        return Jwts.builder()
+                .setClaims(claims)
+                .setSubject(email)
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24)) // 24 hours
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+                .compact();
+    }
+
+    // ✅ USED BY FILTER - Extract all claims
     public Claims extractClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
@@ -49,12 +65,13 @@ public String generateToken(User user) {
                 .getBody();
     }
 
-
+    // ✅ Extract token version specifically
     public Integer extractVersion(String token) {
-    Claims claims = extractAllClaims(token);
-    return (Integer) claims.get("tokenVersion");
+        Claims claims = extractAllClaims(token);
+        return (Integer) claims.get("tokenVersion");
     }
 
+    // ✅ Extract all claims (internal use)
     private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(key)
@@ -63,6 +80,7 @@ public String generateToken(User user) {
                 .getBody();
     }
 
+    // ✅ Get signing key
     private Key getSigningKey() {
         return key;
     }

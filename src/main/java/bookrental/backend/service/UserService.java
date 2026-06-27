@@ -49,6 +49,11 @@ public class UserService {
         return userRepository.findAll();
     }
 
+   public List<User> getUsersByAuthority(String authority) {
+    return userRepository.findByAuthority(authority);
+}
+
+
     // =========================
     // SIGNUP (FIXED)
     // =========================
@@ -91,7 +96,7 @@ public class UserService {
 
     User user = userRepository.findByEmail(email)
             .orElseThrow(() -> new RuntimeException("User not found"));
-
+            
     if (!passwordEncoder.matches(password, user.getPassword())) {
         throw new RuntimeException("Invalid password");
     }
@@ -104,13 +109,14 @@ public class UserService {
     user.setTokenVersion(user.getTokenVersion() + 1);
     userRepository.save(user);
 
-    // 🔥 GENERATE NEW TOKEN
+    // 🔥 GENERATE NEW TOKEN  Correct order - (token, userId, authority)
     String token = jwtService.generateToken(user);
 
     return new LoginResponse(
             token,
-            user.getAuthority(),
-            user.getId()
+            user.getId(),
+            user.getAuthority()
+            
     );
 }
     // RESET PASSWORD FLOW

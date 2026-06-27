@@ -30,10 +30,18 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    // ================= SESSION =================
-  
+    // ================= SESSION MANAGEMENT =================
     @Column(name = "token_version")
-private Integer tokenVersion = 0;
+    private Integer tokenVersion = 0;
+
+    @Column(name = "current_session_id" , length = 500)
+    private String currentSessionId;  // Track active session
+    
+    // @Column(name = "last_login")
+    // private LocalDateTime lastLogin;
+    
+    // @Column(name = "last_logout")
+    // private LocalDateTime lastLogout;
 
     // ================= WALLET =================
     @Column(name = "wallet_balance")
@@ -54,8 +62,6 @@ private Integer tokenVersion = 0;
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Borrow> borrows;
-
-
 
     // ================= GETTERS =================
 
@@ -79,6 +85,21 @@ private Integer tokenVersion = 0;
         return password;
     }
 
+    public Integer getTokenVersion() {
+        return tokenVersion;
+    }
+
+    public String getCurrentSessionId() {
+        return currentSessionId;
+    }
+
+    // public LocalDateTime getLastLogin() {
+    //     return lastLogin;
+    // }
+
+    // public LocalDateTime getLastLogout() {
+    //     return lastLogout;
+    // }
 
     public Double getWalletBalance() {
         return walletBalance;
@@ -106,6 +127,10 @@ private Integer tokenVersion = 0;
 
     // ================= SETTERS =================
 
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public void setUserName(String userName) {
         this.userName = userName;
     }
@@ -125,6 +150,18 @@ private Integer tokenVersion = 0;
     public void setTokenVersion(Integer tokenVersion) {
         this.tokenVersion = tokenVersion;
     }
+
+    public void setCurrentSessionId(String currentSessionId) {
+        this.currentSessionId = currentSessionId;
+    }
+
+    // public void setLastLogin(LocalDateTime lastLogin) {
+    //     this.lastLogin = lastLogin;
+    // }
+
+    // public void setLastLogout(LocalDateTime lastLogout) {
+    //     this.lastLogout = lastLogout;
+    // }
 
     public void setWalletBalance(Double walletBalance) {
         this.walletBalance = walletBalance;
@@ -150,11 +187,6 @@ private Integer tokenVersion = 0;
         this.borrows = borrows;
     }
 
-    public Integer getTokenVersion() {
-    return tokenVersion;
-}
-
-
     // ================= CLEANUP =================
     @PrePersist
     public void prePersist() {
@@ -167,6 +199,10 @@ private Integer tokenVersion = 0;
 
         if (status == null || status.isEmpty()) {
             status = "ACTIVE";
+        }
+
+        if (tokenVersion == null) {
+            tokenVersion = 0;
         }
     }
 }

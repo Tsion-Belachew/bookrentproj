@@ -6,8 +6,7 @@ import org.springframework.stereotype.Repository;
 import bookrental.backend.repository.ActivityRepository;
 import java.util.List;
 
-
 @Repository
-public interface ActivityRepository extends JpaRepository<Activity, Long> {
+public interface ActivityRepository extends JpaRepository<Activity, Integer> {
 List<Activity> findTop10ByOrderByCreatedAtDesc();
 }

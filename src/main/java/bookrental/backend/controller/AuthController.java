@@ -7,6 +7,7 @@ import bookrental.backend.entity.User;
 import bookrental.backend.repository.UserRepository;
 import bookrental.backend.security.JwtService;
 import bookrental.backend.service.UserService;
+import bookrental.backend.service.SessionManagementService;  // ✅ ADD THIS IMPORT
 import bookrental.backend.dto.LoginRequest;
 import bookrental.backend.dto.LoginResponse;
 import bookrental.backend.dto.RegisterRequest;
@@ -26,53 +27,86 @@ public class AuthController {
     private final UserService userService;
     private final JwtService jwtService;
     private final UserRepository userRepository;
+    private final SessionManagementService sessionManagementService;  // ✅ ADD THIS FIELD
 
-    public AuthController(UserService userService, JwtService jwtService, UserRepository userRepository) {
+    public AuthController(UserService userService, JwtService jwtService, UserRepository userRepository, SessionManagementService sessionManagementService) {  // ✅ ADD TO CONSTRUCTOR
         this.userService = userService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
+        this.sessionManagementService = sessionManagementService;  // ✅ ADD THIS
     }
 
     // ================= LOGIN =================
- @PostMapping("/login")
-public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+    @PostMapping("/login")
 
-    System.out.println("LOGIN CONTROLLER HIT");
-    System.out.println("EMAIL: " + request.getEmail());
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
-    // 1. FIND USER
-    User user = userService.findByEmail(request.getEmail())
-            .orElseThrow(() -> new RuntimeException("User not found"));
+        System.out.println("LOGIN CONTROLLER HIT");
+        System.out.println("EMAIL: " + request.getEmail());
 
-    // 2. VERIFY PASSWORD (KEEP YOUR EXISTING LOGIC INSIDE SERVICE)
-    LoginResponse response = userService.login(
-            request.getEmail(),
-            request.getPassword()
-    );
+        // 1. FIND USER
+        User user = userService.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-    // 3. 🔥 INCREMENT TOKEN VERSION (FOR SINGLE SESSION)
-    user.setTokenVersion(
-            user.getTokenVersion() == null ? 1 : user.getTokenVersion() + 1
-    );
+        // 2. VERIFY PASSWORD (KEEP YOUR EXISTING LOGIC INSIDE SERVICE)
+        LoginResponse response = userService.login(
+                request.getEmail(),
+                request.getPassword()
+        );
 
-    userRepository.save(user);
+        // 3. 🔥 INCREMENT TOKEN VERSION (FOR SINGLE SESSION)
+        Integer newTokenVersion = user.getTokenVersion() == null ? 1 : user.getTokenVersion() + 1;
+        user.setTokenVersion(newTokenVersion);
+        userRepository.save(user);
+        System.out.println("🆕 New token version: " + newTokenVersion);
 
-    // 4. GENERATE NEW TOKEN USING UPDATED USER
-    String token = jwtService.generateToken(user);
+        // 4. ✅ GENERATE NEW TOKEN USING THE NEW VERSION
+        String token = jwtService.generateToken(
+                user.getEmail(),
+                user.getAuthority(),
+                newTokenVersion  // ✅ Use the NEW version!
+        );
+        System.out.println("🆕 Generated token with version: " + newTokenVersion);
 
-    // 5. CREATE COOKIE
-    ResponseCookie cookie = ResponseCookie.from("token", token)
-            .httpOnly(true)
-            .secure(false) // true in production
-            .path("/")
-            .maxAge(24 * 60 * 60)
-            .sameSite("Lax")
-            .build();
+        // 5. ✅ REGISTER SESSION WITH THE NEW TOKEN
+        sessionManagementService.registerSession(user.getEmail(), token);
+        System.out.println("✅ Session registered for: " + user.getEmail());
 
-    return ResponseEntity.ok()
-            .header(HttpHeaders.SET_COOKIE, cookie.toString())
-            .body(response);
+        // 6. UPDATE RESPONSE WITH THE NEW TOKEN
+        response.setToken(token);  // ✅ Set the new token in response
+
+        // 7. CREATE COOKIE
+        ResponseCookie cookie = ResponseCookie.from("token", token)
+                .httpOnly(true)
+                .secure(false) // true in production
+                .path("/")
+                .maxAge(24 * 60 * 60)
+                .sameSite("Lax")
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(response);
+    }
+
+// ✅ ADD THIS HELPER METHOD
+private String getDisplayName(User user) {
+    String authority = user.getAuthority();
+    
+    // Check for super admin (adjust based on your role naming)
+    if ("SUPER_ADMIN".equalsIgnoreCase(authority) || "SUPER_ADMIN".equalsIgnoreCase(authority)) {
+        return "Super Admin";
+    } 
+    // Check for admin
+    else if ("ADMIN".equalsIgnoreCase(authority) || "ADMIN".equalsIgnoreCase(authority)) {
+        return "Admin";
+    } 
+    // Regular user
+    else {
+        return user.getUserName(); // or user.getEmail()
+    }
 }
+
 
     // ================= SIGNUP =================
     @PostMapping("/signup")
@@ -174,6 +208,4 @@ public ResponseEntity<?> login(@RequestBody LoginRequest request) {
 
         return ResponseEntity.ok(true);
     }
-
-    
 }

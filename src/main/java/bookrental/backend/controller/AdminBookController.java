@@ -34,7 +34,7 @@ public class AdminBookController {
 
      // DELETE
   @DeleteMapping("/{id}")
-public ResponseEntity<Void> deleteBook(@PathVariable Integer id) {
+   public ResponseEntity<Void> deleteBook(@PathVariable Integer id) {
 
     if (!bookRepo.existsById(id)) {
         return ResponseEntity.notFound().build();
@@ -47,16 +47,15 @@ public ResponseEntity<Void> deleteBook(@PathVariable Integer id) {
 
     // UPDATE
     @PutMapping("/{id}")
-public ResponseEntity<Book> updateBook(@PathVariable Integer id, @RequestBody Book updated) {
+    public ResponseEntity<Book> updateBook(@PathVariable Integer id, @RequestBody Book updated) {
 
     return bookRepo.findById(id)
             .map(book -> {
                 book.setTitle(updated.getTitle());
                 book.setAuthor(updated.getAuthor());
-                book.setQuantity(updated.getQuantity());
+                book.setStock(updated.getStock());
                 return ResponseEntity.ok(bookRepo.save(book));
             })
             .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
 }
 }
-   

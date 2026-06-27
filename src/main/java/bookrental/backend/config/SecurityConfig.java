@@ -16,12 +16,14 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
-
+import java.util.Arrays;
 import bookrental.backend.security.JwtAuthenticationFilter;
 
 @Configuration
-@EnableMethodSecurity
+
+@EnableMethodSecurity(prePostEnabled = true)
 @EnableWebSecurity
+
 public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
@@ -46,7 +48,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(List.of("http://localhost:4200"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
-        config.setAllowCredentials(true);
+        config.setAllowCredentials(true); // Required for cookies
         config.addExposedHeader("Set-Cookie");
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -73,6 +75,27 @@ public class SecurityConfig {
                                 "/api/auth/reset-password")
                         .permitAll()
                         
+    // Books endpoints - allow both USER and ADMIN to see approved books
+    .requestMatchers("/api/books/approved").hasAnyAuthority("USER", "ADMIN")
+    .requestMatchers("/api/books/all", "/api/books/pending").hasAnyAuthority("ADMIN" ,"SUPER_ADMIN")
+    .requestMatchers("/api/books/**").hasAnyAuthority("USER", "ADMIN")
+    .requestMatchers("/api/books/submit").hasAuthority("ADMIN")
+   .requestMatchers("/api/books/approve/**", "/api/books/reject/**", "/api/books/pending").hasAuthority("SUPER_ADMIN")
+    // Public endpoints
+.requestMatchers("/api/auth/**").permitAll()
+.requestMatchers("/api/books/approved").permitAll()
+
+// Super Admin only endpoints
+.requestMatchers("/api/super/books/**").hasAuthority("SUPER_ADMIN")
+
+// Admin endpoints
+.requestMatchers("/api/books/submit/**").hasAuthority("ADMIN")
+.requestMatchers("/api/books/all").hasAnyAuthority("ADMIN", "SUPER_ADMIN")
+// Super Admin only endpoints - Must match @PreAuthorize
+.requestMatchers("/api/super/books/**").hasAuthority("SUPER_ADMIN")
+.requestMatchers("/api/books/all").hasAnyAuthority("ADMIN", "SUPER_ADMIN")
+
+
                         .requestMatchers("/api/borrow/approve/**",
                                 "/api/borrow/reject/**",
                                 "/api/borrow/delete/**",

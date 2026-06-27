@@ -122,7 +122,7 @@ public class BorrowController {
 
 //     @PostMapping("/pay-and-borrow/{bookId}")
 
-// public ResponseEntity<?> payAndBorrow(@PathVariable Long bookId, Authentication auth) {
+// public ResponseEntity<?> payAndBorrow(@PathVariable Integer bookId, Authentication auth) {
 //     String email = auth.getName();
 
 //     try {

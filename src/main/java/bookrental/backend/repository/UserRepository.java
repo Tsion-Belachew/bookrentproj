@@ -4,6 +4,7 @@ import java.util.Optional;
 import bookrental.backend.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import java.util.List;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer> {
@@ -15,4 +16,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     boolean existsByEmail(String email);
 
     Optional<User> findByResetOtp(String otp);
+List<User> findByAuthority(String authority);
+
 }

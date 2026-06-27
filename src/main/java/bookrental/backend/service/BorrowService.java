@@ -71,7 +71,7 @@ public class BorrowService {
             throw new RuntimeException("You cannot borrow books. You have overdue books.");
         }
 
-        if (book.getQuantity() <= 0) {
+        if (book.getStock() <= 0) {
             throw new RuntimeException("Book not available");
         }
 
@@ -110,7 +110,7 @@ public Borrow approveBorrow(Integer borrowId, String method) {
     Book book = borrow.getBook();
     User user = borrow.getUser();
 
-    if (book.getQuantity() <= 0) {
+    if (book.getStock() <= 0) {
         throw new RuntimeException("Book not available");
     }
 
@@ -146,9 +146,9 @@ public Borrow approveBorrow(Integer borrowId, String method) {
     // ==========================
     //  UPDATE BOOK STOCK
     // ==========================
-    book.setQuantity(book.getQuantity() - 1);
+    book.setStock(book.getStock() - 1);
 
-    if (book.getQuantity() == 0) {
+    if (book.getStock() == 0) {
         book.setStatus("NOT_AVAILABLE");
     }
 
@@ -199,7 +199,7 @@ public Borrow approveBorrow(Integer borrowId, String method) {
 
         Book book = borrow.getBook();
 
-        book.setQuantity(book.getQuantity() + 1);
+        book.setStock(book.getStock() + 1);
         book.setStatus("AVAILABLE");
 
         bookRepo.save(book);
@@ -275,54 +275,59 @@ public Borrow approveBorrow(Integer borrowId, String method) {
     // =====================================================
     // ADMIN DASHBOARD STATS
     // =====================================================
-    public BorrowStatsDTO getBorrowStats() {
+public BorrowStatsDTO getBorrowStats() {
+    BorrowStatsDTO dto = new BorrowStatsDTO();
 
-        List<Borrow> borrows = borrowRepo.findAll();
+ 
+ // 1. totalBooks - converts Long to int using .intValue()
+Long totalBooks = bookRepo.count();  // Returns Long
+dto.setTotalBooks(totalBooks.intValue());  // .intValue() converts Long to int
 
-        BorrowStatsDTO dto = new BorrowStatsDTO();
+List<Borrow> borrows = borrowRepo.findAll();
+    dto.setTotalBorrows(borrows.size());
 
-        long totalBooks = bookRepo.count();
-         dto.setTotalBooks(totalBooks);
+// 2. Pending count - casts long to int
+dto.setPending(
+    (int) borrows.stream()           // ← (int) converts long to int
+        .filter(b -> "PENDING".equalsIgnoreCase(b.getRequestStatus()))
+        .count()                     // count() returns long
+);
 
-        dto.setTotalBorrows(borrows.size());
+// 3. Approved count - casts long to int
+dto.setApproved(
+    (int) borrows.stream()           // ← (int) converts long to int
+        .filter(b -> "APPROVED".equalsIgnoreCase(b.getRequestStatus()))
+        .count()                     // count() returns long
+);
 
-        dto.setPending(
-                borrows.stream()
-                        .filter(b -> "PENDING".equalsIgnoreCase(b.getRequestStatus()))
-                        .count()
-        );
+// 4. Rejected count - casts long to int
+dto.setRejected(
+    (int) borrows.stream()           // ← (int) converts long to int
+        .filter(b -> "REJECTED".equalsIgnoreCase(b.getRequestStatus())
+                || "DELETED".equalsIgnoreCase(b.getRequestStatus()))
+        .count()                     // count() returns long
+);
 
-        dto.setApproved(
-                borrows.stream()
-                        .filter(b -> "APPROVED".equalsIgnoreCase(b.getRequestStatus()))
-                        .count()
-        );
+// 5. Borrowed count - casts long to int
+dto.setBorrowed(
+    (int) borrows.stream()           // ← (int) converts long to int
+        .filter(b -> "BORROWED".equalsIgnoreCase(b.getBorrowStatus()))
+        .count()                     // count() returns long
+);
 
-        dto.setRejected(
-                borrows.stream()
-                        .filter(b -> "REJECTED".equalsIgnoreCase(b.getRequestStatus())
-                                || "DELETED".equalsIgnoreCase(b.getRequestStatus()))
-                        .count()
-        );
+// 6. Returned count - casts long to int
+dto.setReturned(
+    (int) borrows.stream()           // ← (int) converts long to int
+        .filter(b -> "RETURNED".equalsIgnoreCase(b.getBorrowStatus()))
+        .count()                 // count() returns long
+);
+    return dto;
 
-        dto.setBorrowed(
-                borrows.stream()
-                        .filter(b -> "BORROWED".equalsIgnoreCase(b.getBorrowStatus()))
-                        .count()
-        );
-
-        dto.setReturned(
-                borrows.stream()
-                        .filter(b -> "RETURNED".equalsIgnoreCase(b.getBorrowStatus()))
-                        .count()
-        );
-
-        return dto;
-    }
+}
 
 
     @Transactional
-public Borrow payAndBorrow(Long bookId, String email) {
+public Borrow payAndBorrow(Integer bookId, String email) {
 
     Book book = bookRepo.findById(Math.toIntExact(bookId))
             .orElseThrow(() -> new RuntimeException("Book not found"));
@@ -334,7 +339,7 @@ public Borrow payAndBorrow(Long bookId, String email) {
         throw new RuntimeException("User not found");
     }
 
-    if (book.getQuantity() <= 0) {
+    if (book.getStock() <= 0) {
         throw new RuntimeException("Book not available");
     }
 
@@ -369,7 +374,7 @@ public Borrow payAndBorrow(Long bookId, String email) {
     borrow.setBorrowStatus("BORROWED");
     borrow.setDueDate(LocalDate.now().plusDays(7));
 
-    book.setQuantity(book.getQuantity() - 1);
+    book.setStock(book.getStock() - 1);
     bookRepo.save(book);
 
     return borrowRepo.save(borrow);

@@ -2,74 +2,74 @@ package bookrental.backend.dto;
 
 public class BorrowStatsDTO {
 
-    private long totalBooks;
-    private long totalBorrows;
-    private long pending;
-    private long approved;
-    private long rejected;
-    private long returned;
-    private long borrowed;
+    private Integer totalBooks;
+    private Integer totalBorrows;
+    private Integer pending;
+    private Integer approved;
+    private Integer rejected;
+    private Integer returned;
+    private Integer borrowed;
 
     // ================= TOTAL BOOKS =================
-    public long getTotalBooks() {
+    public Integer getTotalBooks() {
         return totalBooks;
     }
 
-    public void setTotalBooks(long totalBooks) {
+    public void setTotalBooks(Integer totalBooks) {
         this.totalBooks = totalBooks;
     }
 
     // ================= TOTAL BORROWS =================
-    public long getTotalBorrows() {
+    public Integer getTotalBorrows() {
         return totalBorrows;
     }
 
-    public void setTotalBorrows(long totalBorrows) {
+    public void setTotalBorrows(Integer totalBorrows) {
         this.totalBorrows = totalBorrows;
     }
 
     // ================= PENDING =================
-    public long getPending() {
+    public Integer getPending() {
         return pending;
     }
 
-    public void setPending(long pending) {
+    public void setPending(Integer pending) {
         this.pending = pending;
     }
 
     // ================= APPROVED =================
-    public long getApproved() {
+    public Integer getApproved() {
         return approved;
     }
 
-    public void setApproved(long approved) {
+    public void setApproved(Integer approved) {
         this.approved = approved;
     }
 
     // ================= REJECTED =================
-    public long getRejected() {
+    public Integer getRejected() {
         return rejected;
     }
 
-    public void setRejected(long rejected) {
+    public void setRejected(Integer rejected) {
         this.rejected = rejected;
     }
 
     // ================= RETURNED =================
-    public long getReturned() {
+    public Integer getReturned() {
         return returned;
     }
 
-    public void setReturned(long returned) {
+    public void setReturned(Integer returned) {
         this.returned = returned;
     }
 
     // ================= BORROWED =================
-    public long getBorrowed() {
+    public Integer getBorrowed() {
         return borrowed;
     }
 
-    public void setBorrowed(long borrowed) {
+    public void setBorrowed(Integer borrowed) {
         this.borrowed = borrowed;
     }
 }
