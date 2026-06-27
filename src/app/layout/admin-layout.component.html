@@ -284,9 +284,9 @@
                   style="border-radius: 8px; border: 1px solid #e0e0e0;">
             ☰
           </button>
-          <img src="assets/logo2.png" alt="Logo" style="height: 35px; width: auto;">
+          <!-- <img src="assets/logo2.png" alt="Logo" style="height: 35px; width: auto;"> -->
           <div style="border-left: 2px solid #e0e0e0; height: 30px;"></div>
-          <h5 class="m-0" style="color: #333; font-weight: 600;">ADMIN</h5>
+          <h5 class="m-0" style="color: #333; font-weight: 600;">AIB books</h5>
         </div>
 
         <!-- RIGHT -->
@@ -298,7 +298,7 @@
                     style="border-radius: 10px; background: #f8f9fa; border: 1px solid #e0e0e0;">
               <i class="bi bi-bell fs-5"></i>
               <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                {{ notifications?.length || 0 }}
+                {{ notifications!.length || 0 }}
               </span>
             </button>
             <ul class="dropdown-menu dropdown-menu-end">
@@ -321,7 +321,7 @@
                     style="border-radius: 10px; background: #f8f9fa; border: 1px solid #e0e0e0;">
               <img [src]="profileImage" class="profile-img" alt="profile" 
                    style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;" />
-              <span style="font-weight: 500;">{{ username }}</span>
+    <span style="font-weight: 500;">{{ getDisplayName() }}</span>
             </button>
 <ul class="dropdown-menu dropdown-menu-end" style="padding: 4px 0; min-width: 180px;">
                 <!-- Wallet Balance Section -->

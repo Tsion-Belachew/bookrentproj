@@ -7,13 +7,14 @@
 
   <table class="table table-bordered table-striped align-middle text-nowrap">
 
-  <thead class="table-primary">
+    <thead class="table-primary">
       <tr>
         <th>Title</th>
         <th>Author</th>
         <th>Category</th>
         <th>Year</th>
-        <th>Quantity</th>
+        <th>Stock</th>        <!-- Changed from Quantity to Stock -->
+        <th>Available</th>    <!-- Added Available column -->
         <th>Price</th>
         <th>Action</th>
       </tr>
@@ -28,18 +29,27 @@
         <td>{{ book.author }}</td>
         <td>{{ book.category }}</td>
         <td>{{ book.yearPublished }}</td>
-        <td>{{ book.quantity }}</td>
-        <td>{{ book.price }}</td>
+        <td>{{ book.stock }}</td>          <!-- Changed from book.quantity to book.stock -->
+        <td>{{ book.available }}</td>      <!-- Added book.available -->
+        <td>{{ book.price }} ETB</td>
 
         <td>
           <div class="d-flex flex-wrap gap-1">
 
             <button
               class="btn btn-success btn-sm"
-              [disabled]="book.quantity === 0"
+              [disabled]="book.available === 0 || book.available <= 0"
               (click)="openPaymentModal(book)">
               Borrow
             </button>
+
+            <!-- Optional: Show status badge -->
+            <span *ngIf="book.available === 0" class="badge bg-danger">
+              Out of Stock
+            </span>
+            <span *ngIf="book.available > 0 && book.available <= 3" class="badge bg-warning">
+              Low Stock ({{ book.available }})
+            </span>
 
           </div>
         </td>
@@ -75,8 +85,18 @@
       <!-- BODY -->
       <div class="modal-body">
 
-        <p><strong>Book:</strong> {{ selectedBook?.title }}</p>
-        <p><strong>Price:</strong> {{ selectedBook?.price }} ETB</p>
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Book:</strong> {{ selectedBook?.title }}</p>
+            <p><strong>Author:</strong> {{ selectedBook?.author }}</p>
+            <p><strong>Price:</strong> {{ selectedBook?.price }} ETB</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>Stock:</strong> {{ selectedBook?.stock }}</p>
+            <p><strong>Available:</strong> {{ selectedBook?.available }}</p>
+            <p><strong>Issued:</strong> {{ selectedBook?.issued }}</p>
+          </div>
+        </div>
 
         <div class="mb-3">
           <label class="form-label">Payment Method</label>
@@ -84,11 +104,18 @@
           <select class="form-control w-100"
                   [(ngModel)]="paymentMethod">
 
-            <option value="WALLET">WALLET</option>
-            <option value="CARD">CARD</option>
+            <option value="WALLET">💳 Wallet</option>
+            <option value="CARD">💳 Card</option>
+            <option value="CASH">💰 Cash</option>
 
           </select>
 
+        </div>
+
+        <!-- Show warning if low stock -->
+        <div *ngIf="selectedBook?.available && selectedBook?.available <= 3" 
+             class="alert alert-warning">
+          ⚠️ Only {{ selectedBook?.available }} copies available!
         </div>
 
       </div>
@@ -102,6 +129,7 @@
         </button>
 
         <button class="btn btn-primary w-100 w-md-auto"
+                [disabled]="selectedBook?.available === 0 || selectedBook?.available <= 0"
                 (click)="confirmPaymentAndBorrow()">
           Pay & Borrow
         </button>

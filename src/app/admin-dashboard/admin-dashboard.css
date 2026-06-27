@@ -101,6 +101,29 @@
   color: #14b8a6;
 }
 
+/* ========== FIX: ADD accent-purple HERE (outside media query) ========== */
+.accent-purple {
+  border-top-color: #8b5cf6;
+  background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+}
+.accent-purple .stat-top i {
+  color: #8b5cf6;
+}
+.accent-purple h3 {
+  color: #8b5cf6;
+}
+.accent-purple h6 {
+  color: #6d28d9;
+}
+.accent-purple .stat-sub {
+  color: #7c3aed;
+  opacity: 0.7;
+}
+.accent-purple .stat-badge {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #8b5cf6;
+}
+
 /* ── Icon container ── */
 .stat-top {
   margin-bottom: 10px;
@@ -167,15 +190,13 @@
   border-radius: 3px;
 }
 
+/* ── Responsive adjustments ── */
 @media (max-width: 768px) {
   .stats-title:after {
     left: 50%;
     transform: translateX(-50%);
   }
-}
-
-/* ── Responsive adjustments ── */
-@media (max-width: 768px) {
+  
   .stat-card {
     padding: 18px 15px 15px 15px;
   }

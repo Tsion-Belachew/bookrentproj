@@ -128,7 +128,7 @@ ngOnInit(): void {
     
     // Option 3: If you have a User object in localStorage
     // const user = JSON.parse(localStorage.getItem('user') || '{}');
-    // this.authority = user.role;
+    // this.authority = user.authority;
     
     
     this.loadBorrows();

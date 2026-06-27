@@ -21,17 +21,21 @@ export class BookService {
     return this.http.get<Book>(`${this.apiUrl}/${id}`, this.options);
   }
 
-  addBook(book: Book): Observable<Book> {
-    return this.http.post<Book>(this.apiUrl, book, this.options);
+  addBook(payload: any): Observable<Book> {
+    return this.http.post<Book>(this.apiUrl, payload, this.options);
   }
 
-  updateBook(id: number, book: Book): Observable<Book> {
-    return this.http.put<Book>(`${this.apiUrl}/${id}`, book, this.options);
+  updateBook(id: number, payload: any): Observable<Book> {
+    return this.http.put<Book>(`${this.apiUrl}/${id}`, payload, this.options);
   }
 
   deleteBook(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`, this.options);
   }
+
+  submitBook(book: Book): Observable<Book> {
+    return this.http.post<Book>('/api/books', book);  // ✅ CORRECT
+}
 }
 // @Injectable({
 //   providedIn: 'root'

@@ -1,12 +1,29 @@
-<!-- ================= OVERVIEW SECTION ================= -->
-<div class="stats-section overview mb-5" style="padding-left: 40px; padding-right: 40px;">
-  <h3 class="stats-title text-center text-md-start">
-    <i class="bi bi-speedometer2"></i> OVERVIEW
-  </h3>
-  <div class="row g-3">
+<div class="container mt-3 px-3">
 
-    <!-- USERS -->
-    <div class="col-12 col-sm-6 col-md-5 col-lg-6 d-flex">
+  <!-- ================= HEADER WITH authority ================= -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="font-weight: 700; color: #1a1a2e; font-size: 2rem;">
+      <i class="bi bi-speedometer2" style="color: #4f46e5; margin-right: 10px;"></i>
+      OVERVIEW
+      <span class="badge ms-2" 
+            [ngClass]="{'bg-primary': !isSuperAdmin, 'bg-danger': isSuperAdmin}"
+            style="font-size: 0.7rem; padding: 4px 12px;">
+        {{ userAuthority === 'SUPER_ADMIN' ? 'SUPER ADMIN' : 'ADMIN' }}
+      </span>
+    </h2>
+    
+    <!-- SUPER ADMIN ONLY: Extra Actions -->
+    <div *ngIf="isSuperAdmin">
+      <button class="btn btn-outline-danger btn-sm">
+        <i class="bi bi-shield-lock"></i> System Settings
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STATS CARDS (Both authoritys) ================= -->
+  <div class="row g-4">
+    <!-- Total Users Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
       <div class="stat-card w-100 accent-dark-blue">
         <div class="stat-top">
           <i class="bi bi-people-fill"></i>
@@ -20,8 +37,8 @@
       </div>
     </div>
 
-    <!-- BOOKS -->
-    <div class="col-12 col-sm-6 col-md-5 col-lg-6 d-flex">
+    <!-- Total Books Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
       <div class="stat-card w-100 accent-orange">
         <div class="stat-top">
           <i class="bi bi-book-fill"></i>
@@ -35,9 +52,9 @@
       </div>
     </div>
 
-    <!-- BORROWS -->
-    <div class="col-12 col-sm-6 col-md-5 col-lg-6 d-flex">
-      <div class="stat-card w-100 accent-gray">
+    <!-- Total Borrows Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card w-100 accent-teal">
         <div class="stat-top">
           <i class="bi bi-journal-arrow-down"></i>
           <span class="stat-badge">Borrows</span>
@@ -50,9 +67,9 @@
       </div>
     </div>
 
-    <!-- ACTIVE BORROWS -->
-    <div class="col-12 col-sm-6 col-md-5 col-lg-6 d-flex">
-      <div class="stat-card w-100 accent-teal">
+    <!-- Active Borrows Card -->
+    <div class="col-12 col-sm-6 col-lg-3">
+      <div class="stat-card w-100 accent-purple">
         <div class="stat-top">
           <i class="bi bi-hourglass-split"></i>
           <span class="stat-badge">Active</span>
@@ -64,92 +81,170 @@
         </div>
       </div>
     </div>
-
   </div>
-</div>
 
-<!-- ================= ACTIVITY SECTION ================= -->
-<!-- <div class="activity-section px-2 px-md-0">
+  <!-- ================= SUPER ADMIN ONLY: Extra Stats ================= -->
+  <div *ngIf="isSuperAdmin" class="row g-4 mt-2">
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100" style="border-top-color: #8b5cf6; background: linear-gradient(135deg, #ffffff, #f5f3ff);">
+        <div class="stat-top">
+          <i class="bi bi-shield-check" style="color: #8b5cf6; font-size: 2rem;"></i>
+          <span class="stat-badge" style="background: #ede9fe; color: #8b5cf6;">Super</span>
+        </div>
+        <div class="stat-body">
+          <h6>System Admins</h6>
+          <h3 style="color: #8b5cf6;">{{ systemAdmins || 0 }}</h3>
+          <p class="stat-sub">Super users</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100" style="border-top-color: #ec4899; background: linear-gradient(135deg, #ffffff, #fdf2f8);">
+        <div class="stat-top">
+          <i class="bi bi-currency-dollar" style="color: #ec4899; font-size: 2rem;"></i>
+          <span class="stat-badge" style="background: #fce7f3; color: #ec4899;">Money</span>
+        </div>
+        <div class="stat-body">
+          <h6>Total Revenue</h6>
+          <h3 style="color: #ec4899;">{{ totalRevenue || 0 }} ETB</h3>
+          <p class="stat-sub">All time revenue</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="stat-card w-100" style="border-top-color: #f59e0b; background: linear-gradient(135deg, #ffffff, #fffbeb);">
+        <div class="stat-top">
+          <i class="bi bi-building" style="color: #f59e0b; font-size: 2rem;"></i>
+          <span class="stat-badge" style="background: #fef3c7; color: #f59e0b;">Branches</span>
+        </div>
+        <div class="stat-body">
+          <h6>Branches</h6>
+          <h3 style="color: #f59e0b;">{{ branches || 0 }}</h3>
+          <p class="stat-sub">Active branches</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-   <h2 class="section-title text-center text-md-start">
-    Recent Activities
+  <!-- ================= SUPER ADMIN ONLY: System Controls ================= -->
+  <div *ngIf="isSuperAdmin" class="row mt-4">
+    <div class="col-12">
+      <div class="" style="border-radius: 16px; border-left: 5px solid #8b5cf6;">
+        <div class="card-body">
+          <h5><i class="bi bi-shield-lock" style="color: #8b5cf6;"></i> Super Admin Controls</h5>
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-person-plus"></i> Create Admin
+            </button>
+            <button class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-building"></i> Manage Branches
+            </button>
+            <button class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-currency-exchange"></i> System Wallet
+            </button>
+            <button class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-file-text"></i> Audit Logs
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- RECENT ACTIVITIES (Both) -->
+  <!-- ========================= -->
+  <h2 class="mt-5 mb-3" style="font-size: 1.5rem; font-weight: 600; color: #1a1a2e;">
+    <i class="bi bi-clock-history" style="color: #4f46e5;"></i> Recent Activities
   </h2>
 
-   <div class="activity-header d-flex flex-column flex-lg-row gap-3 justify-content-between">
+  <!-- ================= ACTIVITY SECTION ================= -->
+  <div class="activity-section px-2 px-md-0">
 
-     <div class="filters d-flex flex-column flex-sm-row gap-2 w-100">
+    <div class="activity-header d-flex flex-column flex-lg-row gap-3 justify-content-between">
 
-      <div class="input-group w-100">
-        <span class="input-group-text">
-          <i class="bi bi-funnel"></i>
-        </span>
+      <div class="filters d-flex flex-column flex-sm-row gap-2 w-100">
+        <div class="input-group w-100">
+          <span class="input-group-text"><i class="bi bi-funnel"></i></span>
+          <select class="form-select" [(ngModel)]="filterType">
+            <option value="">All Activities</option>
+            <option value="BORROW">Borrow</option>
+            <option value="RETURN">Return</option>
+            <option value="USER">User</option>
+          </select>
+        </div>
 
-        <select class="form-select" [(ngModel)]="filterType">
-          <option value="">All Activities</option>
-          <option value="BORROW">Borrow</option>
-          <option value="RETURN">Return</option>
-          <option value="USER">User</option>
-        </select>
+        <div class="input-group w-100">
+          <span class="input-group-text"><i class="bi bi-calendar-date"></i></span>
+          <input type="date" class="form-control" [(ngModel)]="filterDate">
+        </div>
       </div>
 
-      <div class="input-group w-100">
-        <span class="input-group-text">
-          <i class="bi bi-calendar-date"></i>
-        </span>
-
-        <input type="date" class="form-control" [(ngModel)]="filterDate">
+      <div class="actions d-flex flex-column flex-sm-row gap-2 w-100 w-lg-auto">
+        <div class="input-group search-box w-100">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" placeholder="Search activity..." [(ngModel)]="searchText" />
+        </div>
+        <button class="btn btn-primary w-100 w-sm-auto" (click)="uploadFile()">
+          <i class="bi bi-upload"></i> Upload
+        </button>
       </div>
 
     </div>
 
-     <div class="actions d-flex flex-column flex-sm-row gap-2 w-100 w-lg-auto">
+    <div class="activity-box mt-3">
 
-      <div class="input-group search-box w-100">
-        <span class="input-group-text">
-          <i class="bi bi-search"></i>
-        </span>
-
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Search activity..."
-          [(ngModel)]="searchText"
-        />
+      <!-- Show loading state -->
+      <div *ngIf="isLoading" class="text-center p-4">
+        <div class="spinner-border text-primary" authority="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2 text-muted">Loading activities...</p>
       </div>
 
-      <button class="btn btn-primary w-100 w-sm-auto" (click)="uploadFile()">
-        <i class="bi bi-upload"></i> Upload
-      </button>
+      <!-- Show activities -->
+      <div class="activity-item d-flex gap-3 flex-wrap flex-sm-nowrap"
+           *ngFor="let a of filteredActivities"
+           @fadeInUp>
+
+        <div class="activity-icon-wrapper flex-shrink-0">
+          <i class="bi" [ngClass]="getActivityIcon(a.type, a.message)"></i>
+        </div>
+
+        <div class="flex-grow-1">
+          <p class="activity-text mb-1">
+            <!-- FIXED: Properly display user and action -->
+            <strong>{{ getUserDisplay(a) }}</strong>
+            <span *ngIf="a.action" class="text-muted"> {{ a.action }}</span>
+            <span *ngIf="a.message && !a.action" class="text-muted"> {{ a.message }}</span>
+            <span *ngIf="a.details" class="text-muted"> - {{ a.details }}</span>
+          </p>
+          <span class="activity-date text-muted small">
+            <i class="bi bi-clock"></i>
+            {{ formatDate(a.createdAt) }}
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Show no results message -->
+      <div *ngIf="filteredActivities.length === 0 && !isLoading && recentActivities.length > 0" 
+           class="text-center p-4 text-muted">
+        <i class="bi bi-search" style="font-size: 2rem; display: block;"></i>
+        <p class="mt-2">No activities match your filters</p>
+      </div>
+
+      <!-- Show empty state -->
+      <div *ngIf="filteredActivities.length === 0 && !isLoading && recentActivities.length === 0" 
+  card         class="text-center p-4 text-muted">
+        <i class="bi bi-inbox" style="font-size: 2rem; display: block;"></i>
+        <p class="mt-2">No activities found</p>
+      </div>
 
     </div>
 
   </div>
 
-   <div class="activity-box mt-3">
-
-    <div class="activity-item d-flex gap-3 flex-wrap flex-sm-nowrap"
-         *ngFor="let a of filteredActivities"
-         @fadeInUp>
-
-       <div class="activity-icon-wrapper flex-shrink-0">
-        <i class="bi" [ngClass]="getActivityIcon(a.type)"></i>
-      </div>
-
-       <div class="flex-grow-1">
-
-        <p class="activity-text mb-1">
-          {{ a.message }}
-        </p>
-
-        <span class="activity-date text-muted small">
-          <i class="bi bi-clock"></i>
-          {{ a.createdAt | date:'medium' }}
-        </span>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</div> -->
+</div>

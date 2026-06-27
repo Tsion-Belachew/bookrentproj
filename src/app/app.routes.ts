@@ -23,6 +23,9 @@ import { ContactComponent } from './pages/contact/contact.component';
 import { ReportsComponent } from './reports/reports.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { SuperAdminDashboardComponent } from './super-admin-dashboard/super-admin-dashboard.component';
+import { AuthorityGuard } from './authority.guard';
+
 export const routes: Routes = [
 
   // =========================
@@ -42,6 +45,17 @@ export const routes: Routes = [
 { path: 'forgot-password', component: ForgotPasswordComponent },
 
 { path: 'reset-password/:token', component: ResetPasswordComponent },
+
+
+  // =========================
+// SUPER ADMIN ROUTES
+  // =========================
+
+{
+  path: 'super-admin-dashboard',
+  component: SuperAdminDashboardComponent,
+  canActivate: [authGuard, AuthorityGuard('SUPER_ADMIN')]
+},
 
   // =========================
   // ADMIN ROUTES
