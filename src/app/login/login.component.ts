@@ -45,102 +45,183 @@ export class LoginComponent {
 
   }
 
-  // LOGIN
-  login() {
-    const data = {
-      email: this.email,
-      password: this.password
-    };
+  // ========================
+// LOGIN - With Username from Email
+// ========================
+login() {
+  const data = {
+    email: this.email,
+    password: this.password
+  };
 
-    this.authService.login(data).subscribe({
-      next: (res) => {
-        console.log("LOGIN RESPONSE >>>", res);
+  this.authService.login(data).subscribe({
+    next: (res) => {
+      console.log("LOGIN RESPONSE >>>", res);
 
-        // Handle both 'authority' and 'Authority' cases
-        const authorityValue = res.authority || res.Authority || '';
-        const authority = authorityValue.toUpperCase().trim();
+      // Extract username from email (e.g., tsion@gmail.com -> tsion)
+      const username = this.email.split('@')[0];
+      console.log("Extracted username:", username);
 
-        console.log("Authority value:", authorityValue);
-        console.log("Authority after conversion:", authority); this.message = "Login successful";
+      // Handle both 'authority' and 'Authority' cases
+      const authorityValue = res.authority || res.Authority || '';
+      const authority = authorityValue.toUpperCase().trim();
 
-        this.message = "Login successful";
+      console.log("Authority value:", authorityValue);
+      console.log("Authority after conversion:", authority);
+      
+      this.message = "Login successful";
 
-        const target = authority.includes('ADMIN')
-          ? '/admin-dashboard'
-          : '/user/dashboard';
+      // Create user data object with username from email
+      const userData = {
+        username: username,
+        email: this.email,
+        authority: authorityValue,
+        token: res.token || res.accessToken || '',
+        // Include any other response data
+        ...res
+      };
 
-        console.log("Navigating to:", target);
-        console.log("Success Login ..", res);
-
-        //Store on local storage for testing
-        localStorage.setItem('user', JSON.stringify(res));
-        localStorage.setItem('isLoggedIn', 'true');
-
-        // Small delay to ensure cookie is set
-        setTimeout(() => {
-          this.router.navigate([target]).then(() => {
-            this.refreshService.triggerRefresh();
-          });
-        }, 100);
-      },
-      error: (err) => {
-        console.error("Login error:", err);
-
-        if (err.error?.message) {
-          this.message = err.error.message;
-        } else if (typeof err.error === 'string') {
-          this.message = err.error;
-        } else if (err.status === 0) {
-          this.message = "Cannot connect to server";
-        } else {
-          this.message = "Invalid credentials";
-        }
+      // Store user data in localStorage using the new approach
+      localStorage.setItem('user', JSON.stringify(userData));
+      localStorage.setItem('isLoggedIn', 'true');
+      
+      // Also store token separately for easier access
+      if (userData.token) {
+        localStorage.setItem('token', userData.token);
       }
-    });
-  }
-  loginv1() {
-    const data = {
-      email: this.email,
-      password: this.password
-    };
 
-    this.authService.login(data).subscribe({
+      // Store authority separately for quick access
+      localStorage.setItem('authority', authority);
 
-      next: (res) => {
+      console.log("User data stored:", userData);
 
-        console.log("LOGIN RESPONSE >>>", res);
+      const target = authority.includes('ADMIN')
+        ? '/admin-dashboard'
+        : '/user/dashboard';
 
-        const authority = (res.authority || '').toUpperCase().trim();
+      console.log("Navigating to:", target);
+      console.log("Success Login ..", res);
 
-        this.message = "Login successful";
-
-        const target = authority.includes('ADMIN')
-          ? '/admin-dashboard'
-          : '/user/dashboard';
-
-        console.log("Navigating to:", target);
-        console.log("Success Login ..", res);
-
+      // Small delay to ensure cookie is set
+      setTimeout(() => {
         this.router.navigate([target]).then(() => {
           this.refreshService.triggerRefresh();
         });
-      },
+      }, 100);
+    },
+    error: (err) => {
+      console.error("Login error:", err);
 
-      error: (err) => {
-        console.error("Login error:", err);
-
-        if (err.error?.message) {
-          this.message = err.error.message;
-        } else if (typeof err.error === 'string') {
-          this.message = err.error;
-        } else if (err.status === 0) {
-          this.message = "Cannot connect to server";
-        } else {
-          this.message = "Invalid credentials";
-        }
+      if (err.error?.message) {
+        this.message = err.error.message;
+      } else if (typeof err.error === 'string') {
+        this.message = err.error;
+      } else if (err.status === 0) {
+        this.message = "Cannot connect to server";
+      } else {
+        this.message = "Invalid credentials";
       }
-    });
-  }
+    }
+  });
+}
+
+  // // LOGIN
+  // login() {
+  //   const data = {
+  //     email: this.email,
+  //     password: this.password
+  //   };
+
+  //   this.authService.login(data).subscribe({
+  //     next: (res) => {
+  //       console.log("LOGIN RESPONSE >>>", res);
+
+  //       // Handle both 'authority' and 'Authority' cases
+  //       const authorityValue = res.authority || res.Authority || '';
+  //       const authority = authorityValue.toUpperCase().trim();
+
+  //       console.log("Authority value:", authorityValue);
+  //       console.log("Authority after conversion:", authority); this.message = "Login successful";
+
+  //       this.message = "Login successful";
+
+  //       const target = authority.includes('ADMIN')
+  //         ? '/admin-dashboard'
+  //         : '/user/dashboard';
+
+  //       console.log("Navigating to:", target);
+  //       console.log("Success Login ..", res);
+
+  //       //Store on local storage for testing
+  //       localStorage.setItem('user', JSON.stringify(res));
+  //       localStorage.setItem('isLoggedIn', 'true');
+
+  //       // Small delay to ensure cookie is set
+  //       setTimeout(() => {
+  //         this.router.navigate([target]).then(() => {
+  //           this.refreshService.triggerRefresh();
+  //         });
+  //       }, 100);
+  //     },
+  //     error: (err) => {
+  //       console.error("Login error:", err);
+
+  //       if (err.error?.message) {
+  //         this.message = err.error.message;
+  //       } else if (typeof err.error === 'string') {
+  //         this.message = err.error;
+  //       } else if (err.status === 0) {
+  //         this.message = "Cannot connect to server";
+  //       } else {
+  //         this.message = "Invalid credentials";
+  //       }
+  //     }
+  //   });
+  // }
+
+  // loginv1() {
+  //   const data = {
+  //     email: this.email,
+  //     password: this.password
+  //   };
+
+  //   this.authService.login(data).subscribe({
+
+  //     next: (res) => {
+
+  //       console.log("LOGIN RESPONSE >>>", res);
+
+  //       const authority = (res.authority || '').toUpperCase().trim();
+
+  //       this.message = "Login successful";
+
+  //       const target = authority.includes('ADMIN')
+  //         ? '/admin-dashboard'
+  //         : '/user/dashboard';
+
+  //       console.log("Navigating to:", target);
+  //       console.log("Success Login ..", res);
+
+  //       this.router.navigate([target]).then(() => {
+  //         this.refreshService.triggerRefresh();
+  //       });
+  //     },
+
+  //     error: (err) => {
+  //       console.error("Login error:", err);
+
+  //       if (err.error?.message) {
+  //         this.message = err.error.message;
+  //       } else if (typeof err.error === 'string') {
+  //         this.message = err.error;
+  //       } else if (err.status === 0) {
+  //         this.message = "Cannot connect to server";
+  //       } else {
+  //         this.message = "Invalid credentials";
+  //       }
+  //     }
+  //   });
+  // }
 
   // FORGOT PASSWORD TOGGLE
   toggleForgotPassword() {

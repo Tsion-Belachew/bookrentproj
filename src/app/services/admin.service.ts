@@ -31,4 +31,20 @@ export class AdminService {
     `${this.baseUrl}/admin/activities/recent`
   );
 }
+// ================= NEW SUPER ADMIN METHODS =================
+  
+  // Get system admins count
+  getSystemAdmins(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/users/admins`);
+  }
+
+  // Get total revenue
+  getTotalRevenue(): Observable<any> {
+    return this.http.get<any>(`${this.baseUrl}/revenue/total`);
+  }
+
+  // Get branches
+  getBranches(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/branches`);
+  }
 }

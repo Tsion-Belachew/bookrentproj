@@ -1,186 +1,310 @@
 <div class="container">
-
+ 
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h3 style="margin: 0;">📚 Books Management</h3>
-    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookModal">
-      Add Book
-    </button>
+
+    <!-- Add Book button for both Admin and Super Admin -->
+    <div>
+      <button *ngIf="isAdmin || isSuperAdmin" 
+              class="btn btn-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#bookModal"
+              (click)="resetForm()">
+        + Add Book
+      </button>
+    </div>
   </div>
+
   <hr style="border: 1px solid #e0e0e0; margin: 0 0 25px 0;">
 
-  <!-- BOOK MODAL -->
-  <div class="modal fade"
-       id="bookModal"
-       tabindex="-1"
-       aria-hidden="true">
+  <!-- ================= SEARCH BAR ================= -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <span class="input-group-text">🔍</span>
+        <input type="text" 
+               class="form-control" 
+               placeholder="Search by title, author, ISBN, category, or status..."
+               [(ngModel)]="searchTerm"
+               (input)="filterBooks()">
+        <button class="btn btn-outline-secondary" 
+                *ngIf="searchTerm"
+                (click)="clearSearch()">
+          ✕
+        </button>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select class="form-control" [(ngModel)]="statusFilter" (change)="filterBooks()">
+        <option value="">All Status</option>
+        <option value="APPROVED">✅ Approved</option>
+        <option value="PENDING">⏳ Pending</option>
+        <option value="REJECTED">❌ Rejected</option>
+      </select>
+    </div>
+    <div class="col-md-3 text-end">
+      <span class="badge bg-secondary me-2">Total: {{ filteredBooks.length }}</span>
+      <span class="badge bg-warning me-2">Pending: {{ getPendingCount() }}</span>
+      <span class="badge bg-success">Approved: {{ getApprovedCount() }}</span>
+    </div>
+  </div>
 
-<div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+  <!-- ================= MODAL ================= -->
+  <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
       <div class="modal-content">
 
-        <!-- MODAL HEADER -->
+        <!-- HEADER -->
         <div class="modal-header">
-
           <h5 class="modal-title">
-            {{ book.id ? 'Update Book' : 'Add Book' }}
+            {{ isSuperAdmin ? (book.id ? 'Update Book' : 'Add Book') : (book.id ? 'Update Book' : 'Submit Book for Approval') }}
           </h5>
 
           <button type="button"
                   class="btn-close"
-                  data-bs-dismiss="modal">
+                  data-bs-dismiss="modal"
+                  (click)="closeModal()">
           </button>
-
         </div>
 
-        <!-- MODAL BODY -->
+        <!-- BODY -->
         <div class="modal-body">
 
-          <!-- YOUR FORM (UNCHANGED) -->
-          <input class="form-control mb-2 w-100"
+          <!-- BOOK FIELDS -->
+          <input class="form-control mb-2"
                  [(ngModel)]="book.title"
                  placeholder="Book Title">
 
-          <input class="form-control mb-2 w-100"
+          <input class="form-control mb-2"
                  [(ngModel)]="book.author"
                  placeholder="Author">
 
-          <input class="form-control mb-2 w-100"
+          <input class="form-control mb-2"
                  [(ngModel)]="book.isbn"
                  placeholder="ISBN">
 
-          <select class="form-control mb-2 w-100"
-        [(ngModel)]="book.category">
+          <select class="form-control mb-2"
+                  [(ngModel)]="book.category">
 
-  <option value="" disabled selected>Select Category</option>
-
-  <option value="FICTION">Fiction</option>
-  <option value="NON_FICTION">Non Fiction</option>
-  <option value="SELF_HELP">Self Help</option>
-  <option value="PROGRAMMING">Programming</option>
-  <option value="BUSINESS">Business</option>
-  <option value="HISTORY">History</option>
-  <option value="SCIENCE">Science</option>
-  <option value="BIOGRAPHY">Biography</option>
-  <option value="EDUCATION">Education</option>
-  <option value="RELIGION">Religion</option>
-
-</select>
-
-          <input class="form-control mb-2 w-100"
-                 [(ngModel)]="book.edition"
-                 placeholder="Edition">
-
-          <input class="form-control mb-2 w-100"
-                 type="number"
-                 [(ngModel)]="book.yearPublished"
-                 placeholder="yearPublished">
-
-          <input class="form-control mb-2 w-100"
-                 type="number"
-                 [(ngModel)]="book.quantity"
-                 placeholder="Quantity">
-
-<input class="form-control mb-2 w-100"
-         type="number"
-         [(ngModel)]="book.price"
-         placeholder="Price">
-
-          <select class="form-control mb-2 w-100"
-                  [(ngModel)]="book.status">
-
-            <option value="AVAILABLE">AVAILABLE</option>
-            <option value="NOT_AVAILABLE">NOT AVAILABLE</option>
+            <option value="" disabled>Select Category</option>
+            <option value="FICTION">Fiction</option>
+            <option value="PROGRAMMING">Programming</option>
+            <option value="BUSINESS">Business</option>
+            <option value="SCIENCE">Science</option>
+            <option value="HISTORY">History</option>
+            <option value="SELF DEVELOPMENT">Self Development</option>
 
           </select>
 
+          <input class="form-control mb-2"
+                 [(ngModel)]="book.edition"
+                 placeholder="Edition">
+
+          <input class="form-control mb-2"
+                 type="number"
+                 [(ngModel)]="book.yearPublished"
+                 placeholder="Year Published">
+
+          <input class="form-control mb-2"
+                 type="number"
+                 [(ngModel)]="book.price"
+                 placeholder="Price">
+
+          <!-- ================= STOCK SECTION ================= -->
+          <hr>
+
+          <h6>📦 Stock Management</h6>
+
+          <!-- ACTION -->
+          <select class="form-control mb-2"
+                  [(ngModel)]="stockActionType"
+                  (change)="onActionChange()">
+            <option value="" disabled>Select Action</option>
+            <option value="ADD">ADD STOCK</option>
+            <option value="REMOVE">REMOVE STOCK</option>
+          </select>
+
+          <!-- ================= SOURCE (ADD) ================= -->
+          <div *ngIf="stockActionType === 'ADD'">
+            <select class="form-control mb-2" [(ngModel)]="stockSourceType">
+              <option value="" disabled>Select Add Source</option>
+              <option *ngFor="let source of addSources" [value]="source">
+                {{ source }}
+              </option>
+            </select>
+          </div>
+
+          <!-- ================= SOURCE (REMOVE) ================= -->
+          <div *ngIf="stockActionType === 'REMOVE'">
+            <select class="form-control mb-2" [(ngModel)]="stockSourceType">
+              <option value="" disabled>Select Remove Source</option>
+              <option *ngFor="let source of removeSources" [value]="source">
+                {{ source }}
+              </option>
+            </select>
+          </div>
+
+          <!-- QUANTITY -->
+          <input class="form-control mb-2"
+                 type="number"
+                 [(ngModel)]="stock"
+                 placeholder="Stock">
+
+          <!-- VIEW -->
+          <div class="alert alert-info mt-3" *ngIf="book.id">
+            <b>Stock:</b> {{ book.stock || 0 }} <br>
+            <b>Issued:</b> {{ book.issued || 0 }} <br>
+            <b>Available:</b> {{ (book.stock || 0) - (book.issued || 0) }}
+          </div>
+
+          <!-- Show approval info for non-super-admin -->
+          <div *ngIf="!isSuperAdmin && !book.id" class="alert alert-warning mt-3">
+            <i class="bi bi-info-circle"></i>
+            This book will be sent to Super Admin for approval before it becomes available in the library.
+          </div>
+
+          <!-- Show warning when Admin edits an APPROVED book -->
+          <div *ngIf="!isSuperAdmin && book.id && book.approvalStatus === 'APPROVED'" class="alert alert-warning mt-3">
+            <i class="bi bi-exclamation-triangle"></i>
+            ⚠️ You are editing an APPROVED book. After saving, it will go back to PENDING for Super Admin approval.
+          </div>
+
         </div>
 
-        <!-- MODAL FOOTER -->
+        <!-- FOOTER -->
         <div class="modal-footer">
 
+          <!-- Different button text based on authority -->
           <button class="btn btn-primary"
                   (click)="saveBook()">
-
-            {{ book.id ? 'Update Book' : 'ADD BOOK' }}
-
+            {{ isSuperAdmin ? (book.id ? 'Update Book' : 'Add Book') : (book.id ? 'Update Book' : 'Submit for Approval') }}
           </button>
 
           <button class="btn btn-secondary"
                   (click)="resetForm()">
-
             Clear
-
           </button>
 
         </div>
 
       </div>
-
     </div>
+  </div>
+
+  <!-- ================= SINGLE TABLE ================= -->
+  <div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-primary">
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+          <th>Category</th>
+          <th>Edition</th>
+          <th>Year</th>
+          <th>Stock</th>
+          <th>Issued</th>
+          <th>Available</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let b of filteredBooks">
+
+          <td>{{ b.id }}</td>
+          <td>{{ b.title }}</td>
+          <td>{{ b.author }}</td>
+          <td>{{ b.isbn }}</td>
+          <td>{{ b.category }}</td>
+          <td>{{ b.edition }}</td>
+          <td>{{ b.yearPublished }}</td>
+          <td>{{ b.stock || 0 }}</td>
+          <td>{{ b.issued || 0 }}</td>
+          <td>{{ b.available || 0 }}</td>
+          <td>{{ b.price }}</td>
+          <td>
+            <span class="badge" 
+                  [ngClass]="{
+                    'bg-success': b.approvalStatus === 'APPROVED',
+                    'bg-warning': b.approvalStatus === 'PENDING',
+                    'bg-danger': b.approvalStatus === 'REJECTED'
+                  }">
+              {{ b.approvalStatus || 'PENDING' }}
+            </span>
+          </td>
+          <td>
+            <!-- ========== ADMIN ACTIONS ========== -->
+            <ng-container *ngIf="isAdmin && !isSuperAdmin">
+              <!-- Admin can Edit ANY book (APPROVED or PENDING) -->
+              <button class="btn btn-warning btn-sm me-1"
+                      (click)="editBook(b)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#bookModal">
+                Edit
+              </button>
+              
+              <!-- Admin can Delete ANY book (APPROVED or PENDING) -->
+              <button class="btn btn-danger btn-sm me-1"
+                      (click)="deleteBook(b.id)"
+                      [disabled]="!b.id">
+                Delete
+              </button>
+            </ng-container>
+
+            <!-- ========== SUPER ADMIN ACTIONS ========== -->
+            <ng-container *ngIf="isSuperAdmin">
+              <!-- For PENDING books: Approve and Reject buttons -->
+              <ng-container *ngIf="b.approvalStatus === 'PENDING'">
+                <button class="btn btn-success btn-sm me-1" 
+                        (click)="approveBook(b.id)"
+                        [disabled]="!b.id">
+                  Approve
+                </button>
+                <button class="btn btn-danger btn-sm me-1" 
+                        (click)="rejectBook(b.id)"
+                        [disabled]="!b.id">
+                  Reject
+                </button>
+              </ng-container>
+
+              <!-- For APPROVED books: Edit and Delete -->
+              <ng-container *ngIf="b.approvalStatus === 'APPROVED'">
+                <button class="btn btn-warning btn-sm me-1"
+                        (click)="editBook(b)"
+                        data-bs-toggle="modal"
+                        data-bs-target="#bookModal">
+                  Edit
+                </button>
+                <button class="btn btn-danger btn-sm me-1"
+                        (click)="deleteBook(b.id)"
+                        [disabled]="!b.id">
+                  Delete
+                </button>
+              </ng-container>
+
+              <!-- For REJECTED books: Delete only -->
+              <ng-container *ngIf="b.approvalStatus === 'REJECTED'">
+                <button class="btn btn-danger btn-sm me-1"
+                        (click)="deleteBook(b.id)"
+                        [disabled]="!b.id">
+                  Delete
+                </button>
+              </ng-container>
+            </ng-container>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
 
   </div>
 
-  <!-- BOOKS TABLE -->
-   <div class="table-responsive">
-  <table class="table table-bordered table-striped">
-
-<thead class="table-primary">     <tr>
-        <th>ID</th>
-        <th>Title</th>
-        <th>Author</th>
-        <th>ISBN</th>
-        <th>Category</th>
-        <th>Edition</th>
-        <th>yearPublished</th>
-        <th>Quantity</th>
-        <th>Status</th>
-        <th>Price</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-<!-- Table Row -->
-      <tr *ngFor="let b of books">
-
-        <td>{{ b.id }}</td>
-        <td>{{ b.title }}</td>
-        <td>{{ b.author }}</td>
-        <td>{{ b.isbn }}</td>
-        <td>{{ b.category }}</td>
-        <td>{{ b.edition }}</td>
-        <td>{{ b.yearPublished }}</td>
-        <td>{{ b.quantity }}</td>
-        <td>{{ b.status }}</td>
-        <td>{{ b.price }}</td>
-
-        <td>
-
-          <!-- EDIT BUTTON -->
-          <button class="btn btn-sm btn-warning me-2"
-                  (click)="editBook(b)"
-                  data-bs-toggle="modal"
-                  data-bs-target="#bookModal">
-
-            Edit
-
-          </button>
-
-          <!-- DELETE BUTTON -->
-          <button class="btn btn-sm btn-danger"
-                  (click)="deleteBook(b.id)">
-
-            Delete
-
-          </button>
-
-        </td>
-
-      </tr>
-
-    </tbody>
-
-  </table>
-
-</div>
 </div>
